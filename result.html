@@ -3,154 +3,255 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2f5d8a">
-<title>EMTC(Educational Mode Tendency Checker) · 검사 결과</title>
+<meta name="theme-color" content="#3b82f6">
+<title>EMTC(Educational Mode Tendency Checker)</title>
+<link rel="stylesheet" href="fonts/pretendardvariable-dynamic-subset.css">
 <style>
   :root {
-    --primary: #2f5d8a;
-    --primary-dark: #234a6f;
-    --bg: #f4f6f9;
+    --primary: #3b82f6;
+    --primary-dark: #2563eb;
+    --bg: #f7f9fc;
     --card: #ffffff;
-    --text: #222831;
-    --muted: #5f6b7a;
-    --border: #dde3ea;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e6eaf1;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    letter-spacing: -0.01em;
     background: var(--bg);
     color: var(--text);
     font-size: 16px;
     line-height: 1.7;
-    word-break: keep-all;
+    word-break: normal;
+    line-break: strict;
     text-align: justify;
-    text-justify: inter-character;
     overflow-wrap: break-word;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
   .wrap { max-width: 560px; margin: 0 auto; padding: 20px 16px 32px; }
-  header { text-align: center; padding: 28px 8px 20px; }
-  header h1 { font-size: 1.5rem; line-height: 1.4; color: var(--primary); }
-  header p { font-size: 0.95rem; color: var(--muted); margin-top: 4px; }
   .card {
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
+    border: 0;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 14px rgba(16, 24, 40, 0.05);
+    border-radius: 16px;
     padding: 20px 18px;
     margin-bottom: 16px;
   }
   .card h2 { font-size: 1.1rem; margin-bottom: 12px; color: var(--primary-dark); }
   .card p + p { margin-top: 10px; }
-  .consent-intro { font-size: 0.95rem; color: var(--muted); margin-bottom: 14px; }
-  dl.consent { border-top: 1px solid var(--border); }
-  dl.consent div { padding: 12px 0; border-bottom: 1px solid var(--border); }
-  dl.consent dt { font-weight: 600; font-size: 0.95rem; }
-  dl.consent dd { font-size: 0.95rem; color: var(--muted); }
-  .notice { margin-top: 14px; font-size: 0.9rem; color: var(--muted); }
-  .agree-box {
-    display: flex; align-items: center; gap: 12px;
-    margin-top: 18px; padding: 14px;
-    border: 2px solid var(--border); border-radius: 12px;
-    cursor: pointer; -webkit-tap-highlight-color: transparent;
-    transition: border-color .15s, background .15s;
-  }
-  .agree-box input { width: 20px; height: 20px; accent-color: var(--primary); flex-shrink: 0; }
-  .agree-box span { font-weight: 600; font-size: 1.0rem; }
-  .agree-box:has(input:checked) { border-color: var(--primary); background: #eef3f9; }
-  .actions { margin-top: 26px; }
-  .btn {
-    display: block; width: 100%; min-height: 52px;
-    border: 0; border-radius: 12px;
-    font-size: 1.05rem; font-weight: 700; font-family: inherit;
-    background: var(--primary); color: #fff;
-    cursor: pointer;
-  }
-  .btn:disabled { background: #b5c0cc; cursor: not-allowed; }
-  .btn:not(:disabled):active { background: var(--primary-dark); }
-  .hint { text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
   footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
-
   .type-card { text-align: center; }
-  .type-label { font-size: 0.9rem; color: var(--muted); text-align: center; }
+  .type-label { font-size: 1.05rem; font-weight: 600; color: var(--muted); text-align: center; }
   .type-code { font-size: 2.4rem; font-weight: 800; color: var(--primary); letter-spacing: 0.05em; line-height: 1.3; text-align: center; margin-top: 4px !important; }
-  .type-name { font-size: 1.15rem; font-weight: 700; text-align: center; margin-top: 2px !important; }
-  .bar-row { margin-bottom: 14px; }
-  .bar-head { display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 4px; }
-  .bar-head b { color: var(--primary-dark); }
-  .bar-track { height: 12px; background: var(--border); border-radius: 6px; overflow: hidden; }
-  .bar-fill { height: 100%; background: var(--primary); border-radius: 6px; }
+  .type-name { font-size: 1.15rem; font-weight: 700; text-align: center; line-height: 1.4; margin: 2px 0 12px !important; }
+  .radar { display: block; width: 100%; max-width: 420px; margin: 6px auto 0; overflow: visible; }
+  .radar .ring { fill: #f8fbff; stroke: var(--primary-dark); stroke-width: 2; }
+  .radar .grid { fill: none; stroke: #dbe5f3; stroke-width: 1; stroke-dasharray: 3 4; }
+  .radar .axis { stroke: #c9d3e1; stroke-width: 1; }
+  .radar .area { fill: rgba(59, 130, 246, 0.22); stroke: var(--primary); stroke-width: 2.5; stroke-linejoin: round; }
+  .radar .dot { fill: #fff; stroke: var(--primary-dark); stroke-width: 2.5; }
+  .radar text { font-family: inherit; fill: var(--text); }
+  .radar .axis-lab { font-size: 17px; font-weight: 800; fill: #374151; }
+  .radar .unknown { font-size: 96px; font-weight: 800; fill: #c9d3e1; paint-order: stroke; stroke: #f8fbff; stroke-width: 10px; stroke-linejoin: round; }
+  .radar .val { font-size: 15px; font-weight: 800; fill: var(--primary-dark); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+  .type-card .tip { text-align: center; }
+  .btn-sub { display: block; width: 100%; min-height: 48px; margin-bottom: 16px; border: 2px solid var(--primary); border-radius: 12px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .btn-sub:active { background: #eef4ff; }
+  .detail-row { padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .detail-row:last-of-type { border-bottom: 0; }
+  .detail-row:first-child { padding-top: 0; }
+  .split-ends { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
+  .split { position: relative; height: 40px; border-radius: 6px; overflow: hidden; background: var(--border); }
+  .split .seg { width: 0; position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 600; color: #1f2937; white-space: nowrap; overflow: hidden; transition: width .6s cubic-bezier(.22,.61,.36,1); }
+  .split .seg.l { left: 0; }
+  .split .seg.r { right: 0; }
+  .split .EX { background: #70ad47; color: #fff; }
+  .split .EA { background: #f4b183; }
+  .split .EE { background: #bdd7ee; }
+  .split .SG { background: #9dc3e6; }
+  .split .HH { background: #d9c8ee; }
+  .split .none { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--muted); font-weight: 500; }
+  .btn { display: block; width: 100%; min-height: 52px; border: 0; border-radius: 12px; font-size: 1.05rem; font-weight: 700; font-family: inherit; background: var(--primary); color: #fff; cursor: pointer; }
+  .btn:active { background: var(--primary-dark); }
+  #mailBtn { margin-bottom: 12px; }
+  .btn[hidden], .btn-sub[hidden] { display: none; }
+  .summary { font-size: 0.95rem; margin-top: 2px; }
+  .fade { transition: opacity .45s ease, transform .45s ease; }
+  .fade.out { opacity: 0; transform: translateY(14px); }
+  .modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(17, 24, 39, 0.45); opacity: 0; transition: opacity .2s; }
+  .modal.show { opacity: 1; }
+  .modal[hidden] { display: none; }
+  .modal-box { width: 100%; max-width: 420px; background: var(--card); border-radius: 16px; padding: 22px 20px 18px; box-shadow: 0 12px 40px rgba(16, 24, 40, 0.18); transform: translateY(8px); transition: transform .2s; }
+  .modal.show .modal-box { transform: none; }
+  .modal-box h3 { font-size: 1.1rem; color: var(--primary-dark); margin-bottom: 8px; }
+  .modal-box p { font-size: 0.9rem; color: var(--muted); }
+  .modal-box input[type=email] { display: block; width: 100%; margin-top: 12px; padding: 12px 14px; border: 2px solid var(--border); border-radius: 10px; font: inherit; color: var(--text); }
+  .modal-box input[type=email]:focus { outline: none; border-color: var(--primary); }
+  .modal-box input[type=email].bad { border-color: #e5484d; }
+  .mail-agree { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: 0.85rem; text-align: left; cursor: pointer; }
+  .mail-agree input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--primary); flex-shrink: 0; }
+  .mail-msg { min-height: 1.4em; margin-top: 8px; font-size: 0.85rem; text-align: center; color: #e5484d; }
+  .mail-msg.ok { color: var(--primary-dark); }
+  .modal-actions { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; margin-top: 6px; }
+  .modal-actions button { min-height: 46px; border: 0; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; }
+  .modal-actions .cancel { background: #eef4ff; color: var(--primary-dark); }
+  .modal-actions .send { background: var(--primary); color: #fff; }
+  .mail-done { display: none; text-align: center; }
+  .mail-done p { margin: 14px 0 16px; }
+  .mail-done button { width: 100%; min-height: 46px; border: 0; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; background: var(--primary); color: #fff; }
+  #mailForm.done #mailGuide, #mailForm.done #mailInput, #mailForm.done .mail-agree, #mailForm.done .mail-msg, #mailForm.done .modal-actions { display: none; }
+  #mailForm.done .mail-done { display: block; }
+  .modal-actions .send:disabled { background: #c9d3e1; cursor: default; }
+  .row-note { font-size: 0.8rem; color: var(--muted); margin-top: 4px; text-align: center; }
+  .row-desc { font-size: 0.85rem; color: var(--muted); margin-top: 6px; text-align: center; }
   .tip { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
-  dl.modes div { padding: 10px 0; border-bottom: 1px solid var(--border); }
-  dl.modes div:last-child { border-bottom: 0; }
-  dl.modes dt { font-weight: 700; }
-  dl.modes dd { font-size: 0.93rem; color: var(--muted); }
+  .topbar { position: sticky; top: 0; z-index: 10; background: rgba(247,249,252,0.92); border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .topbar-inner { max-width: 560px; margin: 0 auto; padding: 10px 16px; }
+  .progress-label { font-size: 0.85rem; color: var(--muted); text-align: center; margin-bottom: 6px; font-weight: 600; }
+  .progress { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--primary); width: 0; transition: width .25s; }
+  /* 결과 산출 중 화면 */
+  .calc { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center;
+          background: var(--bg); color: var(--text); transition: opacity .5s ease; }
+  .calc[hidden] { display: none; }
+  .calc.hide { opacity: 0; pointer-events: none; }
+  .mini-radar { width: 180px; height: 180px; margin-bottom: 22px; overflow: visible; }
+  .mini-radar .mr-ring { fill: #fff; stroke: var(--primary); stroke-width: 1.5; }
+  .mini-radar .mr-axis line { stroke: #c9d3e1; stroke-width: 1; }
+  .mini-radar .mr-area { fill: rgba(59, 130, 246, 0.2); stroke: var(--primary); stroke-width: 2; stroke-linejoin: round; }
+  .mini-radar .mr-dot circle { fill: #fff; stroke: var(--primary-dark); stroke-width: 1.8; }
+  .calc h2 { font-size: 1.05rem; font-weight: 700; margin: 0 0 6px; }
+  .calc .step { min-height: 1.5em; margin: 0; font-size: .9rem; color: var(--muted); transition: opacity .3s; }
+  .calc .step.fade { opacity: 0; }
+  .calc .err { display: none; margin-top: 18px; width: 100%; max-width: 320px; }
+  .calc.failed .err { display: block; }
+  .calc.failed .step { visibility: hidden; }
+  .calc .err p { margin: 0 0 12px; font-size: .9rem; color: var(--muted); }
+  .calc .err button { display: block; width: 100%; min-height: 46px; margin-top: 8px; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; }
+  .calc .err .retry { border: 0; background: var(--primary); color: #fff; }
+  .calc .err .skip { border: 2px solid var(--border); background: #fff; color: var(--muted); }
+  @keyframes calc-dot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-5px); } }
 </style>
 </head>
 <body>
+<div class="calc" id="calc" hidden role="status" aria-live="polite">
+  <svg class="mini-radar" viewBox="0 0 120 120" aria-hidden="true">
+    <circle class="mr-ring" cx="60" cy="62" r="46"/>
+    <g class="mr-axis"><line x1="60" y1="62" x2="60.0" y2="16.0"/><line x1="60" y1="62" x2="99.8" y2="85.0"/><line x1="60" y1="62" x2="20.2" y2="85.0"/></g>
+    <polygon class="mr-area" points="60.0,36.7 81.9,74.7 38.1,74.7"><animate attributeName="points" dur="4.8s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="60.0,36.7 81.9,74.7 38.1,74.7;60.0,22.9 75.9,71.2 40.1,73.5;60.0,41.3 93.9,81.5 44.1,71.2;60.0,43.6 77.9,72.3 26.1,81.5;60.0,36.7 81.9,74.7 38.1,74.7"/></polygon>
+    <g class="mr-dot"><circle r="3.5"><animate attributeName="cx" dur="4.8s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="60.0;60.0;60.0;60.0;60.0"/><animate attributeName="cy" dur="4.8s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="36.7;22.9;41.3;43.6;36.7"/></circle><circle r="3.5"><animate attributeName="cx" dur="4.8s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="81.9;75.9;93.9;77.9;81.9"/><animate attributeName="cy" dur="4.8s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="74.7;71.2;81.5;72.3;74.7"/></circle><circle r="3.5"><animate attributeName="cx" dur="4.8s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="38.1;40.1;44.1;26.1;38.1"/><animate attributeName="cy" dur="4.8s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="74.7;73.5;71.2;81.5;74.7"/></circle></g>
+  </svg>
+  <h2 id="calcTitle"></h2>
+  <p class="step" id="calcStep"></p>
+  <div class="err">
+    <p id="calcErr"></p>
+    <button type="button" class="retry" id="calcRetry"></button>
+    <button type="button" class="skip" id="calcSkip"></button>
+  </div>
+</div>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="progress-label" id="heading"></div>
+    <div class="progress"><div class="progress-fill" style="width: 100%"></div></div>
+  </div>
+</div>
 <div class="wrap">
-  <header>
-    <h1>검사 결과</h1>
-  </header>
-
   <div id="validView" hidden>
     <section class="card type-card">
-      <p class="type-label">나의 교육양태 지향 유형</p>
+      <svg class="radar" id="radar" viewBox="0 0 340 330" role="img" aria-label="세 교육양태 지수 도표"></svg>
       <p class="type-code" id="typeCode"></p>
       <p class="type-name" id="typeName"></p>
+      <p class="summary" id="summary"></p>
     </section>
-
-    <section class="card">
-      <h2>양태별 지수</h2>
-      <div id="bars"></div>
-      <p class="tip">세 지수의 합은 100입니다. 각 이야기에서 중요하다고 고른 고려사항 네 개가 어느 교육양태에 속하는지를 바탕으로 계산했습니다.</p>
-    </section>
-
-    <section class="card">
-      <h2>세 교육양태</h2>
-      <dl class="modes">
-        <div><dt>외도교육</dt><dd>세속계를 본위로 하는 교육양태입니다. 입시, 승진, 수입, 남의 인정처럼 교육 바깥의 보상을 중요하게 고려합니다.</dd></div>
-        <div><dt>공덕교육</dt><dd>수도계를 본위로 하는 교육양태입니다. 한 분야의 최고 수준과 탁월성에 이르는 것을 중요하게 고려합니다.</dd></div>
-        <div><dt>내재교육</dt><dd>교육계를 본위로 하는 교육양태입니다. 묻고 배우거나 가르치는 일 그 자체의 즐거움과 보람을 중요하게 고려합니다.</dd></div>
-      </dl>
+    <button type="button" class="btn-sub" id="detailBtn" aria-expanded="false" aria-controls="detail"></button>
+    <section class="card" id="detail" hidden>
+      <div id="detailRows"></div>
     </section>
   </div>
 
-  <section class="card" id="invalidView" hidden>
-    <h2>결과를 판정하기 어렵습니다</h2>
-    <p>응답 가운데 서로 일관되지 않은 부분이 있어 유형을 판정하지 않았습니다. 응답해 주신 내용은 연구 자료로 소중히 활용됩니다.</p>
-  </section>
+  <button type="button" class="btn-sub" id="detailBtn2" aria-controls="detail" hidden></button>
+  <button type="button" class="btn" id="mailBtn"></button>
 
-  <section class="card">
-    <p>참여해 주셔서 감사합니다. 이 결과에는 옳고 그름이 없으며, 교육활동을 바라보는 지향의 차이를 보여 줄 뿐입니다.</p>
-  </section>
+  <div class="modal" id="mailModal" hidden role="dialog" aria-modal="true" aria-labelledby="mailTitle">
+    <form class="modal-box" id="mailForm" novalidate>
+      <h3 id="mailTitle"></h3>
+      <p id="mailGuide"></p>
+      <input type="email" id="mailInput" autocomplete="email" inputmode="email">
+      <label class="mail-agree"><input type="checkbox" id="mailAgree"><span id="mailAgreeText"></span></label>
+      <p class="mail-msg" id="mailMsg" role="status"></p>
+      <div class="modal-actions">
+        <button type="button" class="cancel" id="mailCancel"></button>
+        <button type="submit" class="send" id="mailSend" disabled></button>
+      </div>
+      <div class="mail-done">
+        <p id="mailDoneText"></p>
+        <button type="button" class="send" id="mailOk"></button>
+      </div>
+    </form>
+  </div>
 
   <footer>© EMTC(Educational Mode Tendencies Checker)</footer>
 </div>
 
+<script src="result.js"></script>
 <script>
-// 채점 기준: 교육양태지향검사_초안.docx 2판 제3부 (이야기 제목으로 연결)
-// 각 배열은 그 양태에 속하는 고려사항 번호(1~12)
 var KEY = {
-  '지민이의 피아노':      { EX: [1, 5, 9],  EA: [3, 6, 11], EE: [2, 7, 10], M: [4, 8, 12] },
-  '윤 선생님의 수학 수업': { EX: [2, 5, 9],  EA: [4, 7, 11], EE: [1, 6, 10], M: [3, 8, 12] },
-  '은정 씨의 자격증':     { EX: [1, 5, 9],  EA: [2, 6, 10], EE: [3, 7, 11], M: [4, 8, 12] },
-  '요리사 지훈 씨의 선택': { EX: [2, 6, 10], EA: [1, 5, 9],  EE: [4, 7, 11], M: [3, 8, 12] },
-  '하은이의 토요일':      { EX: [4, 7, 11], EA: [1, 5, 9],  EE: [2, 6, 10], M: [3, 8, 12] },
-  '도예가의 제자':        { EX: [3, 7, 11], EA: [2, 6, 10], EE: [1, 5, 9],  M: [4, 8, 12] }
+  '서연 씨의 목공':       { EX: [3, 6, 8], EE: [1, 5, 7], M: [2, 4, 9] },
+  '트레이너 정 씨':       { EX: [2, 5, 9], EE: [1, 3, 7], M: [4, 6, 8] },
+  '은정 씨의 자격증':     { EX: [2, 7, 9], EA: [1, 3, 5], M: [4, 6, 8] },
+  '요리사 지훈 씨의 선택': { EX: [1, 3, 5], EA: [2, 6, 8], M: [4, 7, 9] },
+  '민준 씨의 클라이밍':   { EA: [1, 5, 8], EE: [2, 4, 6], M: [3, 7, 9] },
+  '도예가의 제자':        { EA: [1, 6, 9], EE: [2, 4, 8], M: [3, 5, 7] },
+  // 이야기 7: 상구활동(SG)과 하화활동(HH) 사이의 딜레마. 점수 체계(지수·유형·판정 불가 기준)에서는 빼고, 상세 결과의 참고 막대에만 씁니다.
+  '현우 씨의 토요일':     { SG: [2, 4, 8], HH: [1, 5, 9], M: [3, 6, 7] }
 };
 var RANK_POINTS = [4, 3, 2, 1];
-var DELTA = 10;            // 유형 판정 기준값 δ (잠정)
-var M_LIMIT = 8;           // 무의미 점수 무효 기준
-var MISMATCH_LIMIT = 3;    // 평정-순위 불일치 딜레마 수 무효 기준
-var FLAT_LIMIT = 2;        // 무변별 평정 딜레마 수 무효 기준
+var DELTA = 10;
+var M_LIMIT = 12;
+var MISMATCH_LIMIT = 3;
+var MISMATCH_TOP = 2;
+var MISMATCH_GAP = 2;
+var FLAT_LIMIT = 2;
 
-var NAMES = { EX: '외도교육', EA: '공덕교육', EE: '내재교육' };
-var TYPES = {
-  EX: '외도교육 지향형', EA: '공덕교육 지향형', EE: '내재교육 지향형',
-  EXA: '외도-공덕 균형 지향형', EAE: '공덕-내재 균형 지향형', EXE: '외도-내재 균형 지향형',
-  EB: '외도-공덕-내재 균형 지향형'
-};
+var DETAIL = [
+  { modes: ['EX', 'EA'], titles: ['은정 씨의 자격증', '요리사 지훈 씨의 선택'] },
+  { modes: ['EX', 'EE'], titles: ['서연 씨의 목공'] },
+  { modes: ['EX', 'EE'], titles: ['트레이너 정 씨'] },
+  { modes: ['EA', 'EE'], titles: ['민준 씨의 클라이밍'] },
+  { modes: ['EA', 'EE'], titles: ['도예가의 제자'] },
+  { modes: ['SG', 'HH'], titles: ['현우 씨의 토요일'] }
+];
+function rowDesc(i, d, pc, total) {
+  var R = RESULT_TEXT, S = R.rowSentence;
+  if (!total) return S.none;
+  var a = d.modes[0], b = d.modes[1];
+  if (pc[a] < pc[b]) { a = d.modes[1]; b = d.modes[0]; }
+  var tpl = pc[a] <= R.similarMax ? S.similar : pc[a] >= R.muchFrom ? S.muchMore : S.more;
+  return tpl.replace('{상황}', R.rows[i].situation).replace('{큰쪽}', R.aims[a]).replace('{작은쪽}', R.aims[b]);
+}
+// 이야기 7(상구·하화 딜레마): 점수 체계와 별개로, 내재교육이 포함된 유형의 해설에 덧붙이는 문장
+function leanText(data, type) {
+  var R = RESULT_TEXT, L = R.leanSentence, sg = 0, hh = 0;
+  if (R.leanTypes.indexOf(type) === -1) return '';
+  data.stories.forEach(function (s) {
+    var key = KEY[s.title];
+    if (!key.SG) return;
+    s.ranks.forEach(function (n, r) { var m = modeOf(key, n); if (m === 'SG') sg += RANK_POINTS[r]; if (m === 'HH') hh += RANK_POINTS[r]; });
+  });
+  if (!(sg + hh)) return '';
+  var pc = Math.round(sg / (sg + hh) * 100);
+  var t = Math.abs(pc - 50) <= R.similarMax - 50 ? L.similar : pc > 50 ? L.sanggu : L.hahwa;
+  return t ? ' ' + t : '';
+}
+// 상구·하화 문장을 유형 설명의 첫 문장 바로 뒤에 넣기
+function withLean(summary, lean) {
+  if (!lean) return summary;
+  var k = summary.indexOf('. ');
+  return k === -1 ? summary + lean : summary.slice(0, k + 1) + lean + summary.slice(k + 1);
+}
 var PAIR = { 'EA,EX': 'EXA', 'EA,EE': 'EAE', 'EE,EX': 'EXE' };
 
 function modeOf(key, itemNo) {
@@ -162,17 +263,16 @@ function score(data) {
   var raw = { EX: 0, EA: 0, EE: 0, M: 0 }, mismatch = 0, flat = 0;
   data.stories.forEach(function (s) {
     var key = KEY[s.title];
+    if (key.SG) return;   // 이야기 7은 점수 체계에서 제외
     s.ranks.forEach(function (itemNo, r) { raw[modeOf(key, itemNo)] += RANK_POINTS[r]; });
 
-    // 평정-순위 불일치: 순위로 고른 문항이 고르지 않은 문항보다 낮게 평정됨
-    var rankedMin = Math.min.apply(null, s.ranks.map(function (n) { return s.ratings[n - 1]; }));
+    var topMin = Math.min.apply(null, s.ranks.slice(0, MISMATCH_TOP).map(function (n) { return s.ratings[n - 1]; }));
     var unrankedMax = Math.max.apply(null, s.ratings.filter(function (v, k) { return s.ranks.indexOf(k + 1) === -1; }));
-    if (rankedMin < unrankedMax) mismatch++;
+    if (unrankedMax - topMin >= MISMATCH_GAP) mismatch++;
 
-    // 무변별 평정: 12문항 중 11문항 이상이 같은 점수
     var counts = {};
     s.ratings.forEach(function (v) { counts[v] = (counts[v] || 0) + 1; });
-    if (Math.max.apply(null, Object.keys(counts).map(function (k) { return counts[k]; })) >= 11) flat++;
+    if (Math.max.apply(null, Object.keys(counts).map(function (k) { return counts[k]; })) >= s.ratings.length - 1) flat++;
   });
 
   var valid = raw.M < M_LIMIT && mismatch < MISMATCH_LIMIT && flat < FLAT_LIMIT;
@@ -190,6 +290,289 @@ function score(data) {
            checks: { mScore: raw.M, mismatch: mismatch, flat: flat } };
 }
 
+var SVG = 'http://www.w3.org/2000/svg';
+function svgEl(tag, attrs, parent) {
+  var e = document.createElementNS(SVG, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+var RADAR_MAX = 75;
+
+function drawRadar(idx, unknown) {
+  var svg = document.getElementById('radar'), cx = 170, cy = 175, R = 135;
+  var axes = [['EE', -90], ['EA', 30], ['EX', 150]];
+  [0.25, 0.5, 0.75].forEach(function (f) { svgEl('circle', { cx: cx, cy: cy, r: R * f, 'class': 'grid' }, svg); });
+  svgEl('circle', { cx: cx, cy: cy, r: R, 'class': 'ring' }, svg);
+  var pts = axes.map(function (a) {
+    var t = a[1] * Math.PI / 180, cos = Math.cos(t), sin = Math.sin(t);
+    svgEl('line', { x1: cx, y1: cy, x2: cx + R * cos, y2: cy + R * sin, 'class': 'axis' }, svg);
+    var lab = svgEl('text', { x: cx + (R + 12) * cos, y: cy + (R + 12) * sin + (sin < 0 ? -4 : 16),
+      'text-anchor': cos > 0.1 ? 'start' : cos < -0.1 ? 'end' : 'middle', 'class': 'axis-lab' }, svg);
+    lab.textContent = a[0];
+    return { m: a[0], cos: cos, sin: sin, r: R * Math.min(1, idx[a[0]] / RADAR_MAX) };
+  });
+  if (unknown) {
+    svgEl('text', { x: cx, y: cy + 30, 'text-anchor': 'middle', 'class': 'unknown' }, svg).textContent = '?';
+    return;
+  }
+  // 삼각형이 원 중심에서 바깥으로 펼쳐지는 애니메이션
+  var area = svgEl('polygon', { 'class': 'area' }, svg);
+  var dots = pts.map(function () { return svgEl('circle', { r: 5, 'class': 'dot' }, svg); });
+  var vals = pts.map(function (p) {
+    var tr = p.r > R - 28 ? p.r - 20 : p.r + 20;
+    var v = svgEl('text', { x: cx + tr * p.cos, y: cy + tr * p.sin + 5, 'text-anchor': 'middle', 'class': 'val' }, svg);
+    v.textContent = Math.round(idx[p.m]); v.style.opacity = 0; v.style.transition = 'opacity .4s';
+    return v;
+  });
+  function frame(f) {
+    area.setAttribute('points', pts.map(function (p) { return (cx + p.r * f * p.cos) + ',' + (cy + p.r * f * p.sin); }).join(' '));
+    dots.forEach(function (d, k) { d.setAttribute('cx', cx + pts[k].r * f * pts[k].cos); d.setAttribute('cy', cy + pts[k].r * f * pts[k].sin); });
+  }
+  var DUR = 1100, DELAY = 250, t0 = null;
+  frame(1);   // 최종 모양을 기억해 두었다가(메일 그림용) 중심에서 다시 시작
+  area.dataset.final = area.getAttribute('points');
+  dots.forEach(function (d) { d.dataset.fx = d.getAttribute('cx'); d.dataset.fy = d.getAttribute('cy'); });
+  frame(0);
+  function step(now) {
+    if (t0 === null || document.hidden) t0 = now;   // 화면이 실제로 보일 때부터 시작
+    var t = Math.min(1, Math.max(0, (now - t0 - DELAY) / DUR));
+    frame(1 - Math.pow(1 - t, 3));
+    if (t < 1) requestAnimationFrame(step);
+    else vals.forEach(function (v) { v.style.opacity = 1; });
+  }
+  requestAnimationFrame(step);
+}
+
+function drawDetail(data) {
+  var box = document.getElementById('detailRows');
+  DETAIL.forEach(function (d, i) {
+    var pts = {}; d.modes.forEach(function (m) { pts[m] = 0; });
+    data.stories.forEach(function (s) {
+      if (d.titles.indexOf(s.title) === -1) return;
+      s.ranks.forEach(function (itemNo, r) {
+        var m = modeOf(KEY[s.title], itemNo);
+        if (m in pts) pts[m] += RANK_POINTS[r];
+      });
+    });
+    var total = pts[d.modes[0]] + pts[d.modes[1]];
+    var row = document.createElement('div'); row.className = 'detail-row';
+    var ends = document.createElement('div'); ends.className = 'split-ends';
+    [RESULT_TEXT.rows[i].left, RESULT_TEXT.rows[i].right].forEach(function (m) { var e = document.createElement('span'); e.textContent = m; ends.appendChild(e); });
+    row.appendChild(ends);
+    var bar = document.createElement('div'); bar.className = 'split';
+    var pc = {};
+    if (total) { pc[d.modes[0]] = Math.round(pts[d.modes[0]] / total * 100); pc[d.modes[1]] = 100 - pc[d.modes[0]]; }
+    if (!total) {
+      var none = document.createElement('div'); none.className = 'none'; none.textContent = RESULT_TEXT.noAnswerBar;
+      bar.appendChild(none);
+    } else {
+      d.modes.forEach(function (m, i) {
+        if (!pc[m]) return;
+        var seg = document.createElement('div'); seg.className = 'seg ' + (i ? 'r ' : 'l ') + m;
+        seg.dataset.w = pc[m]; seg.style.width = '0';
+        var nm = RESULT_TEXT.barNames[m] || m;
+        seg.textContent = pc[m] >= 22 ? nm + '(' + pc[m] + '%)' : pc[m] >= 12 ? pc[m] + '%' : '';
+        seg.title = nm + ' ' + pc[m] + '%';
+        bar.appendChild(seg);
+      });
+    }
+    row.appendChild(bar);
+    var desc = document.createElement('p'); desc.className = 'row-desc'; desc.textContent = rowDesc(i, d, pc, total);
+    row.appendChild(desc);
+    if (RESULT_TEXT.rows[i].note) {
+      var note = document.createElement('p'); note.className = 'row-note'; note.textContent = RESULT_TEXT.rows[i].note;
+      row.appendChild(note);
+    }
+    box.appendChild(row);
+  });
+}
+
+var scrollAnim = null;
+function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+function animateScroll(y, duration, done) {
+  var startY = window.scrollY, dist = y - startY, t0 = null;
+  if (scrollAnim) cancelAnimationFrame(scrollAnim);
+  function step(now) {
+    if (t0 === null) t0 = now;
+    var t = Math.min(1, (now - t0) / duration);
+    window.scrollTo(0, startY + dist * ease(t));
+    if (t < 1) scrollAnim = requestAnimationFrame(step);
+    else { scrollAnim = null; if (done) done(); }
+  }
+  scrollAnim = requestAnimationFrame(step);
+}
+
+// 상세 결과가 닫힐 때 그 아래 버튼들이 아래에서 위로 부드럽게 올라오게 함
+function slideUpAfter(hide) {
+  var els = [document.getElementById('mailBtn'), document.querySelector('footer')].filter(function (e) { return e && !e.hidden; });
+  var before = els.map(function (e) { return e.getBoundingClientRect().top; });
+  hide();
+  els.forEach(function (e, i) {
+    var d = Math.min(before[i] - e.getBoundingClientRect().top, window.innerHeight * 0.7);
+    if (d <= 0) return;
+    e.style.transition = 'none'; e.style.transform = 'translateY(' + d + 'px)';
+    void e.offsetHeight;
+    e.style.transition = 'transform .6s cubic-bezier(.22,.61,.36,1)'; e.style.transform = '';
+    setTimeout(function () { e.style.transition = ''; }, 650);
+  });
+}
+
+function toggle(btn, sec, openText, closeText, onOpen, onClose) {
+  var busy = false, backY = 0;
+  btn.addEventListener('click', function () {
+    if (busy) return;
+    busy = true;
+    var open = sec.hidden;
+    btn.textContent = open ? closeText : openText;
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      backY = window.scrollY;
+      sec.classList.add('fade', 'out');
+      sec.hidden = false;
+      if (onOpen) onOpen();
+      void sec.offsetHeight;
+      sec.classList.remove('out');
+      var maxY = document.documentElement.scrollHeight - window.innerHeight;
+      var y = Math.max(0, Math.min(maxY, btn.getBoundingClientRect().top + window.scrollY - document.querySelector('.topbar').offsetHeight - 10));
+      animateScroll(y, 750, function () { busy = false; if (onOpen.after) onOpen.after(); });
+    } else {
+      if (typeof onClose === 'function') onClose();
+      sec.classList.add('out');
+      animateScroll(Math.min(backY, window.scrollY), 650, function () {
+        slideUpAfter(function () {
+          sec.hidden = true; sec.classList.remove('fade', 'out');
+          if (onClose && onClose.hide) onClose.hide();
+        });
+        busy = false;
+      });
+    }
+  });
+}
+var mailModal = document.getElementById('mailModal');
+function openMail() {
+  document.getElementById('mailForm').classList.remove('done');
+  document.getElementById('mailMsg').textContent = '';
+  document.getElementById('mailMsg').className = 'mail-msg';
+  mailModal.hidden = false;
+  requestAnimationFrame(function () { mailModal.classList.add('show'); });
+  mailReady();
+  document.getElementById('mailInput').focus({ preventScroll: true });
+}
+function closeMail() {
+  mailModal.classList.remove('show');
+  setTimeout(function () { mailModal.hidden = true; }, 200);
+  document.getElementById('mailBtn').focus({ preventScroll: true });
+}
+document.getElementById('mailBtn').addEventListener('click', openMail);
+document.getElementById('mailCancel').addEventListener('click', closeMail);
+document.getElementById('mailOk').addEventListener('click', closeMail);
+mailModal.addEventListener('click', function (e) { if (e.target === mailModal) closeMail(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mailModal.hidden) closeMail(); });
+var MAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function mailReady() {
+  var input = document.getElementById('mailInput'), addr = input.value.trim();
+  var ok = MAIL_RE.test(addr);
+  input.classList.toggle('bad', addr.length > 0 && !ok && document.activeElement !== input);
+  document.getElementById('mailSend').disabled = !(ok && document.getElementById('mailAgree').checked);
+  document.getElementById('mailMsg').textContent = '';
+}
+['input', 'blur'].forEach(function (ev) { document.getElementById('mailInput').addEventListener(ev, mailReady); });
+document.getElementById('mailAgree').addEventListener('change', mailReady);
+document.getElementById('mailForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  if (document.getElementById('mailSend').disabled) return;
+  var R = RESULT_TEXT, msg = document.getElementById('mailMsg'), send = document.getElementById('mailSend');
+  var input = document.getElementById('mailInput');
+  if (!R.mailEndpoint) { msg.className = 'mail-msg ok'; msg.textContent = R.mailNotReady; return; }
+  send.disabled = true; msg.className = 'mail-msg ok'; msg.textContent = R.mailSending;
+  // text/plain으로 보내면 브라우저의 사전 확인(CORS preflight) 없이 Apps Script로 전달됩니다.
+  var payload = mailPayload(input.value.trim());
+  radarPng().then(function (png) {
+    payload.radar = png;
+    return fetch(R.mailEndpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                                   body: JSON.stringify(payload) });
+  })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (!j || !j.ok) throw new Error(j && j.error);
+      msg.textContent = '';
+      document.getElementById('mailForm').classList.add('done');
+      document.getElementById('mailOk').focus({ preventScroll: true });
+      input.value = ''; document.getElementById('mailAgree').checked = false;   // 보낸 뒤 입력한 주소를 지움
+    })
+    .catch(function () { msg.className = 'mail-msg'; msg.textContent = R.mailFail; send.disabled = false; });
+});
+
+// 원 그래프를 PNG 그림(base64)으로 바꿉니다. 메일 프로그램은 SVG를 보여 주지 않기 때문입니다.
+var RADAR_STYLE = ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linejoin', 'paint-order',
+                   'font-size', 'font-weight', 'opacity'];
+function radarPng() {
+  return new Promise(function (resolve) {
+    try {
+      var src = document.getElementById('radar'), clone = src.cloneNode(true);
+      var a = src.querySelectorAll('*'), b = clone.querySelectorAll('*');
+      for (var i = 0; i < a.length; i++) {
+        var cs = getComputedStyle(a[i]), st = '';
+        RADAR_STYLE.forEach(function (k) {
+          var v = cs.getPropertyValue(k);
+          if (k === 'opacity') v = '1';                                   // 수치가 아직 나타나는 중이어도 보이게
+          if (k === 'stroke-dasharray' && v !== 'none') v = v.replace(/px/g, '').replace(/,/g, ' ');
+          if (k === 'stroke-width' || k === 'font-size') v = v.replace('px', '');
+          st += k + ':' + v + ';';
+        });
+        b[i].setAttribute('style', st + 'font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;');
+      }
+      var W = 380, H = 360, S = 2;
+      clone.querySelectorAll('[data-final]').forEach(function (e) { e.setAttribute('points', e.dataset.final); });
+      clone.querySelectorAll('[data-fx]').forEach(function (e) { e.setAttribute('cx', e.dataset.fx); e.setAttribute('cy', e.dataset.fy); });
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      clone.setAttribute('viewBox', '-20 -15 ' + W + ' ' + H);
+      clone.setAttribute('width', W * S); clone.setAttribute('height', H * S);
+      clone.removeAttribute('class');
+      var img = new Image();
+      img.onload = function () {
+        var c = document.createElement('canvas'); c.width = W * S; c.height = H * S;
+        var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+        g.drawImage(img, 0, 0);
+        try { resolve(c.toDataURL('image/png').split(',')[1]); } catch (e) { resolve(''); }
+      };
+      img.onerror = function () { resolve(''); };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone));
+    } catch (e) { resolve(''); }
+  });
+}
+
+// 메일로 보낼 결과: 화면에 보이는 문구를 그대로 모읍니다.
+function mailPayload(email) {
+  var res = data.scoring, idx = {}, sanggu = null;
+  ['EX', 'EA', 'EE'].forEach(function (m) { idx[m] = Math.round(res.index[m]); });
+  var rows = [].map.call(document.querySelectorAll('#detailRows .detail-row'), function (row) {
+    var ends = row.querySelectorAll('.split-ends span'), l = row.querySelector('.seg.l'), r = row.querySelector('.seg.r');
+    var lm = l ? l.className.split(' ').pop() : '', rm = r ? r.className.split(' ').pop() : '';
+    var o = { left: ends[0].textContent, right: ends[1].textContent,
+              leftMode: lm, rightMode: rm, leftPct: l ? +l.dataset.w : 0, rightPct: r ? +r.dataset.w : 0,
+              desc: row.querySelector('.row-desc').textContent };
+    if (lm === 'SG' || rm === 'HH') sanggu = o.leftPct;
+    return o;
+  });
+  return { email: email, heading: RESULT_TEXT.heading, type: res.type,
+           name: document.getElementById('typeName').textContent,
+           summary: document.getElementById('summary').textContent,
+           index: idx, sanggu: sanggu, detailTitle: RESULT_TEXT.mailDetailTitle, rows: rows };
+}
+
+(function () {
+  var R = RESULT_TEXT, set = function (id, t) { document.getElementById(id).textContent = t; };
+  set('heading', R.heading); set('detailBtn', R.detailOpen); set('mailBtn', R.mailButton);
+  set('mailTitle', R.mailTitle); set('mailGuide', R.mailGuide); set('mailAgreeText', R.mailAgree);
+  set('mailCancel', R.mailCancel); set('mailSend', R.mailSend);
+  set('mailDoneText', R.mailDone); set('mailOk', R.mailOk);
+  document.getElementById('mailInput').placeholder = R.mailPlaceholder;
+})();
+
 var data = null;
 try { data = JSON.parse(localStorage.getItem('emtc_result') || 'null'); } catch (e) {}
 if (!data || !data.stories) {
@@ -200,27 +583,132 @@ if (!data || !data.stories) {
     data.scoring = res;
     localStorage.setItem('emtc_result', JSON.stringify(data));
   } catch (e) {}
+  saveThenShow(data, res);
+}
 
-  if (!res.valid) {
-    document.getElementById('invalidView').hidden = false;
-  } else {
-    document.getElementById('validView').hidden = false;
-    document.getElementById('typeCode').textContent = res.type;
-    document.getElementById('typeName').textContent = TYPES[res.type];
-    var bars = document.getElementById('bars');
-    ['EX', 'EA', 'EE'].forEach(function (m) {
-      var v = Math.round(res.index[m]);
-      var row = document.createElement('div'); row.className = 'bar-row';
-      var head = document.createElement('div'); head.className = 'bar-head';
-      var n = document.createElement('span'); n.textContent = NAMES[m] + ' (' + m + ')';
-      var val = document.createElement('b'); val.textContent = v;
-      head.appendChild(n); head.appendChild(val);
-      var track = document.createElement('div'); track.className = 'bar-track';
-      var fill = document.createElement('div'); fill.className = 'bar-fill'; fill.style.width = res.index[m] + '%';
-      track.appendChild(fill);
-      row.appendChild(head); row.appendChild(track);
-      bars.appendChild(row);
+// ---- 결과 저장(구글 시트) 후 화면 보여 주기 ----
+function sangguPct(data) {
+  var sg = 0, hh = 0;
+  data.stories.forEach(function (s) {
+    var key = KEY[s.title];
+    if (!key || !key.SG) return;
+    s.ranks.forEach(function (n, r) { var m = modeOf(key, n); if (m === 'SG') sg += RANK_POINTS[r]; if (m === 'HH') hh += RANK_POINTS[r]; });
+  });
+  return sg + hh ? Math.round(sg / (sg + hh) * 100) : null;
+}
+
+function savePayload(data, res) {
+  var consent = null;
+  try { consent = JSON.parse(sessionStorage.getItem('emtc_consent') || 'null'); } catch (e) {}
+  var r1 = function (v) { return Math.round(v * 10) / 10; };
+  return {
+    responseId: data.responseId, submittedAt: data.submittedAt, consentAt: consent && consent.at || '',
+    valid: res.valid, type: res.valid ? res.type : '',
+    index: { EX: r1(res.index.EX), EA: r1(res.index.EA), EE: r1(res.index.EE) },
+    raw: res.raw, sanggu: sangguPct(data), checks: res.checks,
+    stories: data.stories.map(function (s) { return { story: s.story, title: s.title, choice: s.choice, ratings: s.ratings, ranks: s.ranks }; })
+  };
+}
+
+function saveThenShow(data, res) {
+  var R = RESULT_TEXT, calc = document.getElementById('calc');
+  // 이미 저장한 결과(새로고침 등)는 바로 보여 줍니다.
+  if (data.saved) { showResult(data, res); return; }
+  if (!data.responseId) {
+    data.responseId = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+    try { localStorage.setItem('emtc_result', JSON.stringify(data)); } catch (e) {}
+  }
+  document.getElementById('calcTitle').textContent = R.calcTitle;
+  document.getElementById('calcRetry').textContent = R.saveRetry;
+  document.getElementById('calcSkip').textContent = R.saveSkip;
+  calc.hidden = false;
+
+  var stepEl = document.getElementById('calcStep'), k = 0;
+  stepEl.textContent = R.calcSteps[0];
+  var stepTimer = setInterval(function () {
+    stepEl.classList.add('fade');
+    setTimeout(function () { k = (k + 1) % R.calcSteps.length; stepEl.textContent = R.calcSteps[k]; stepEl.classList.remove('fade'); }, 300);
+  }, 1400);
+
+  function finish() {
+    clearInterval(stepTimer);
+    calc.classList.add('hide');
+    showResult(data, res);
+    setTimeout(function () { calc.hidden = true; }, 650);
+  }
+  function wait(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+
+  function attempt() {
+    calc.classList.remove('failed');
+    var mr = document.querySelector('.mini-radar'); if (mr && mr.unpauseAnimations) mr.unpauseAnimations();
+    var send;
+    if (!R.saveEndpoint || data.dev) {
+      send = Promise.resolve({ ok: true, skipped: true });          // 주소가 없거나 개발용 미리보기면 저장하지 않음
+    } else {
+      send = Promise.race([
+        fetch(R.saveEndpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                                body: JSON.stringify(savePayload(data, res)) })
+          .then(function (r) { return r.json(); }),
+        wait(R.saveTimeout * 1000).then(function () { throw new Error('timeout'); })
+      ]);
+    }
+    Promise.all([send, wait(R.calcMinSeconds * 1000)]).then(function (out) {
+      if (!out[0] || !out[0].ok) throw new Error(out[0] && out[0].error);
+      if (!out[0].skipped) {
+        data.saved = { at: new Date().toISOString() };
+        try { localStorage.setItem('emtc_result', JSON.stringify(data)); } catch (e) {}
+      }
+      finish();
+    }).catch(function () {
+      document.getElementById('calcErr').textContent = R.saveFail;
+      var mr = document.querySelector('.mini-radar'); if (mr && mr.pauseAnimations) mr.pauseAnimations();
+      calc.classList.add('failed');
     });
+  }
+  document.getElementById('calcRetry').onclick = attempt;
+  document.getElementById('calcSkip').onclick = finish;
+  attempt();
+}
+
+function showResult(data, res) {
+  document.getElementById('validView').hidden = false;
+  drawRadar(res.index, !res.valid);
+  if (!res.valid) {
+    var code = document.getElementById('typeCode');
+    code.hidden = true;
+    document.getElementById('typeName').hidden = true;
+    document.getElementById('summary').textContent = RESULT_TEXT.invalidMessage;
+    var rb = document.getElementById('detailBtn');
+    rb.textContent = RESULT_TEXT.retest; rb.removeAttribute('aria-expanded'); rb.removeAttribute('aria-controls');
+    rb.addEventListener('click', function () { location.href = 'e_test.html'; });
+    document.getElementById('mailBtn').hidden = true;
+  } else {
+    document.getElementById('typeCode').textContent = res.type;
+    document.getElementById('typeName').textContent = RESULT_TEXT.types[res.type].name;
+    document.getElementById('summary').textContent = withLean(RESULT_TEXT.types[res.type].summary, leanText(data, res.type));
+    drawDetail(data);
+    var det = document.getElementById('detail');
+    var segs = function () { return det.querySelectorAll('.split [data-w]'); };
+    var fillTimers = [];
+    var openDetail = function () {
+      fillTimers.forEach(clearTimeout); fillTimers = [];
+      segs().forEach(function (d) { d.style.width = '0'; });
+    };
+    openDetail.after = function () {
+      det.querySelectorAll('.split').forEach(function (bar, i) {
+        fillTimers.push(setTimeout(function () {
+          bar.querySelectorAll('[data-w]').forEach(function (d) { d.style.width = d.dataset.w + '%'; });
+        }, i * 650));
+      });
+    };
+    // 상세 결과 아래쪽 닫기 버튼: 상세 결과가 열려 있을 때만 보이고, 누르면 위쪽 버튼과 똑같이 닫힘
+    var btn2 = document.getElementById('detailBtn2');
+    btn2.textContent = RESULT_TEXT.detailClose;
+    btn2.addEventListener('click', function () { document.getElementById('detailBtn').click(); });
+    var openWith2 = function () { openDetail(); btn2.hidden = false; };
+    openWith2.after = openDetail.after;
+    toggle(document.getElementById('detailBtn'), det, RESULT_TEXT.detailOpen, RESULT_TEXT.detailClose, openWith2,
+           { hide: function () { btn2.hidden = true; } });
   }
 }
 </script>

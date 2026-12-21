@@ -3,56 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2f5d8a">
+<meta name="theme-color" content="#3b82f6">
 <title>EMTC(Educational Mode Tendency Checker)</title>
+<link rel="stylesheet" href="fonts/pretendardvariable-dynamic-subset.css">
 <style>
   :root {
-    --primary: #2f5d8a;
-    --primary-dark: #234a6f;
-    --bg: #f4f6f9;
+    --primary: #3b82f6;
+    --primary-dark: #2563eb;
+    --bg: #f7f9fc;
     --card: #ffffff;
-    --text: #222831;
-    --muted: #5f6b7a;
-    --border: #dde3ea;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e6eaf1;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    letter-spacing: -0.01em;
     background: var(--bg);
     color: var(--text);
     font-size: 16px;
     line-height: 1.7;
-    word-break: keep-all;
+    word-break: normal;
+    line-break: strict;
     text-align: justify;
-    text-justify: inter-character;
     overflow-wrap: break-word;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
   .wrap {
     max-width: 560px; margin: 0 auto; padding: 20px 16px;
-    min-height: 100vh;
-    min-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    min-height: calc(100vh - 58px);
+    min-height: calc(100dvh - 58px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
     display: flex; flex-direction: column; justify-content: center;
   }
-  header { text-align: center; padding: 28px 8px 20px; }
-  header h1 { font-size: 1.5rem; line-height: 1.4; color: var(--primary); }
-  header p { font-size: 0.95rem; color: var(--muted); margin-top: 4px; }
   .card {
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
+    border: 0;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 14px rgba(16, 24, 40, 0.05);
+    border-radius: 16px;
     padding: 20px 18px;
-    margin-bottom: 16px;
+    margin-bottom: 1px;
   }
-  .card h2 { font-size: 1.1rem; margin-bottom: 12px; color: var(--primary-dark); }
   .card p + p { margin-top: 10px; }
   .consent-intro { font-size: 0.95rem; color: var(--muted); margin-bottom: 14px; }
   dl.consent { border-top: 1px solid var(--border); }
   dl.consent div { padding: 12px 0; border-bottom: 1px solid var(--border); }
-  dl.consent dt { font-weight: 600; font-size: 0.95rem; }
-  dl.consent dd { font-size: 0.95rem; color: var(--muted); }
-  .notice { margin-top: 14px; font-size: 0.9rem; color: var(--muted); }
+  dl.consent dt { display: inline; font-weight: 600; font-size: 0.95rem; }
+  dl.consent dt::after { content: ": "; }
+  dl.consent dd { display: inline; font-size: 0.95rem; color: var(--muted); }
+  .notice { margin-top: 14px; font-size: 0.9rem; color: var(--muted); text-align:center;}
   .agree-box {
     display: flex; align-items: center; gap: 12px;
     margin-top: 18px; padding: 14px;
@@ -62,8 +62,8 @@
   }
   .agree-box input { width: 20px; height: 20px; accent-color: var(--primary); flex-shrink: 0; }
   .agree-box span { font-weight: 600; font-size: 1.0rem; }
-  .agree-box:has(input:checked) { border-color: var(--primary); background: #eef3f9; }
-  .actions { margin-top: 26px; }
+  .agree-box:has(input:checked) { border-color: var(--primary); background: #eef4ff; }
+  .actions { margin-top: 20px; }
   .btn {
     display: block; width: 100%; min-height: 52px;
     border: 0; border-radius: 12px;
@@ -71,53 +71,53 @@
     background: var(--primary); color: #fff;
     cursor: pointer;
   }
-  .btn:disabled { background: #b5c0cc; cursor: not-allowed; }
+  .btn:disabled { background: #c9d3e1; cursor: not-allowed; }
   .btn:not(:disabled):active { background: var(--primary-dark); }
-  .hint { text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
   footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
+  .topbar { position: sticky; top: 0; z-index: 10; background: rgba(247,249,252,0.92); border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .topbar-inner { max-width: 560px; margin: 0 auto; padding: 10px 16px; }
+  .progress-label { font-size: 0.85rem; color: var(--muted); text-align: center; margin-bottom: 6px; font-weight: 600; }
+  .progress { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--primary); width: 0; transition: width .25s; }
 </style>
 </head>
 <body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="progress-label">개인정보 수집·이용 동의</div>
+    <div class="progress"><div class="progress-fill" style="width: 0%"></div></div>
+  </div>
+</div>
 <div class="wrap">
-  <header>
-    <h1>교육양태 지향성 검사</h1>
-  </header>
-
   <section class="card">
-    <h2>개인정보 수집·이용 동의</h2>
-    <p class="consent-intro">본 검사와 관련하여 아래와 같이 귀하의 개인정보 수집 및 이용 내용을 개인정보보호법 제15조(개인정보의 수집 이용) 및 통계법(비밀의 보호 등)에 의거하여 안내합니다. 안내된 내용을 읽어보시고 개인정보 수집 및 이용에 동의하시면 하단의 "안내된 개인정보 수집·이용에 동의합니다"를 클릭후 검사를 시작해주세요. </p>
+    <p class="consent-intro">본 검사는 검사 결과를 제공하고 교육활동 지향에 관한 연구에 활용하기 위해, 「개인정보 보호법」 제15조에 따라 아래와 같이 개인정보를 수집·이용합니다. 내용을 읽어 보시고 동의하시면 하단의 "안내된 개인정보 수집·이용에 동의합니다"를 선택한 뒤 다음으로 넘어가 주세요.</p>
     <dl class="consent">
-      <div><dt>개인정보 수집·이용 목적</dt><dd>교육활동의 지향 연구</dd></div>
-      <div><dt>수집하려는 개인정보의 필수 항목</dt><dd>교육활동 지향에 대한 응답</dd></div>
-      <div><dt>개인정보의 보유 및 이용기간</dt><dd>연구 목적 달성 후 6개월 이내 폐기</dd></div>
+      <div><dt>개인정보 수집·이용 목적</dt><dd>검사 결과 산출 및 제공, 교육활동 지향에 관한 학술 연구 및 통계 분석, 요청 시 검사 결과 이메일 발송</dd></div>
+      <div><dt>수집하는 개인정보 항목</dt><dd>검사 문항에 대한 응답 및 응답 일시(필수 항목), 이메일 주소(결과 화면를 이메일로 수신하기 원하는 경우에만 수집)/ 그 밖에 이름, 연락처 등 개인을 알아볼 수 있는 정보는 수집하지 않음</dd></div>
+      <div><dt>개인정보의 보유 및 이용 기간</dt><dd>검사 응답은 수집일로부터 3년간 보관한 뒤 지체 없이 파기하고 연구 결과는 개인을 알아볼 수 없는 통계 형태로만 공개하며, 이메일 주소는 검사 응답과 분리하여 다루고 결과를 발송한 즉시 파기</dd></div>
     </dl>
-    <p class="notice">※ 개인정보보호법에 의거하여 동의를 거부할 수 있습니다.</p>
-
     <label class="agree-box">
       <input type="checkbox" id="agree">
       <span>안내된 개인정보 수집·이용에 동의합니다.</span>
     </label>
-
-    <div class="actions">
-      <button type="button" class="btn" id="startBtn" disabled>검사 시작하기</button>
-      <p class="hint" id="hint">동의하셔야 검사를 시작할 수 있습니다.</p>
-    </div>
+    <p class="notice">동의를 거부할 권리가 있으며, 거부하셔도 불이익은 없습니다. <br>다만, 개인정보 수집·이용에 비동의시 검사 진행이 불가합니다</p>
   </section>
+
+  <div class="actions">
+    <button type="button" class="btn" id="startBtn" disabled>다&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;음</button>
+  </div>
 
   <footer>© EMTC(Educational Mode Tendencies Checker)</footer>
 </div>
 
 <script>
-  // 다음 페이지: 검사 방법 안내
-  var NEXT_PAGE = 'guide.html';
+  var NEXT_PAGE = 'terms.html';
 
   var agree = document.getElementById('agree');
   var startBtn = document.getElementById('startBtn');
-  var hint = document.getElementById('hint');
 
   agree.addEventListener('change', function () {
     startBtn.disabled = !agree.checked;
-    hint.style.visibility = agree.checked ? 'hidden' : 'visible';
   });
 
   startBtn.addEventListener('click', function () {
