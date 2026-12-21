@@ -83,6 +83,12 @@
   .fade.out { opacity: 0; transform: translateY(14px); }
   .modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(17, 24, 39, 0.45); opacity: 0; transition: opacity .2s; }
   .modal.show { opacity: 1; }
+  .term { color: var(--primary-dark); -webkit-text-emphasis-color: var(--primary-dark); text-emphasis-color: var(--primary-dark); -webkit-text-emphasis: filled dot; text-emphasis: filled dot; -webkit-text-emphasis-position: over right; text-emphasis-position: over right; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .term:focus-visible { outline: 2px solid var(--primary-dark); outline-offset: 1px; border-radius: 3px; }
+  #termModal .modal-box { max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); overflow-y: auto; overscroll-behavior: contain; }
+  #termModal .modal-box h4 { font-size: 1.1rem; color: var(--primary-dark); margin-bottom: 8px; }
+  #termModal .modal-box p { font-size: 0.97rem; color: var(--text); }
+  .modal-close { display: block; width: 100%; margin-top: 16px; min-height: 44px; border: 0; border-radius: 10px; background: #eef4ff; color: var(--primary-dark); font: inherit; font-weight: 700; cursor: pointer; }
   .modal[hidden] { display: none; }
   .modal-box { width: 100%; max-width: 420px; background: var(--card); border-radius: 16px; padding: 22px 20px 18px; box-shadow: 0 12px 40px rgba(16, 24, 40, 0.18); transform: translateY(8px); transition: transform .2s; }
   .modal.show .modal-box { transform: none; }
@@ -99,10 +105,13 @@
   .modal-actions button { min-height: 46px; border: 0; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; }
   .modal-actions .cancel { background: #eef4ff; color: var(--primary-dark); }
   .modal-actions .send { background: var(--primary); color: #fff; }
+  .mail-pdf { display: block; width: 100%; min-height: 46px; margin: 0 0 8px; border: 2px solid var(--primary); border-radius: 10px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 700; cursor: pointer; }
+  .mail-pdf[hidden] { display: none; }
+  .mail-pdf:disabled { opacity: .6; cursor: default; }
   .mail-done { display: none; text-align: center; }
   .mail-done p { margin: 14px 0 16px; }
   .mail-done button { width: 100%; min-height: 46px; border: 0; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; background: var(--primary); color: #fff; }
-  #mailForm.done #mailGuide, #mailForm.done #mailInput, #mailForm.done .mail-agree, #mailForm.done .mail-msg, #mailForm.done .modal-actions { display: none; }
+  #mailForm.done #mailGuide, #mailForm.done #mailInput, #mailForm.done .mail-agree, #mailForm.done .mail-msg, #mailForm.done .mail-pdf, #mailForm.done .modal-actions { display: none; }
   #mailForm.done .mail-done { display: block; }
   .modal-actions .send:disabled { background: #c9d3e1; cursor: default; }
   .row-note { font-size: 0.8rem; color: var(--muted); margin-top: 4px; text-align: center; }
@@ -182,6 +191,7 @@
       <input type="email" id="mailInput" autocomplete="email" inputmode="email">
       <label class="mail-agree"><input type="checkbox" id="mailAgree"><span id="mailAgreeText"></span></label>
       <p class="mail-msg" id="mailMsg" role="status"></p>
+      <button type="button" class="mail-pdf" id="mailPdf" hidden></button>
       <div class="modal-actions">
         <button type="button" class="cancel" id="mailCancel"></button>
         <button type="submit" class="send" id="mailSend" disabled></button>
@@ -196,8 +206,60 @@
   <footer>© EMTC(Educational Mode Tendencies Checker)</footer>
 </div>
 
+<div class="modal" id="termModal" hidden role="dialog" aria-modal="true" aria-labelledby="termTitle">
+  <div class="modal-box">
+    <h4 id="termTitle"></h4>
+    <p id="termDesc"></p>
+    <button type="button" class="modal-close" id="termClose">닫기</button>
+  </div>
+</div>
+
+<script src="terms.js"></script>
 <script src="result.js"></script>
 <script>
+// ---- 교육학 용어 설명 (terms.js 공용, 검사 화면과 같은 방식) ----
+var TERM_DESC = {};
+TERMS.forEach(function (t) { TERM_DESC[t.term] = t.desc; });
+var TERM_RE = new RegExp('(' + Object.keys(TERM_DESC).sort(function (a, b) { return b.length - a.length; }).join('|') + ')');
+function setTerms(node, text) {
+  node.textContent = '';
+  text.split(TERM_RE).forEach(function (part, i) {
+    if (i % 2) {
+      var t = document.createElement('span'); t.className = 'term'; t.textContent = part;
+      t.setAttribute('role', 'button'); t.tabIndex = 0; t.dataset.term = part;
+      node.appendChild(t);
+    } else if (part) node.appendChild(document.createTextNode(part));
+  });
+}
+var termReturn = null;
+function openTerm(name, from) {
+  var m = document.getElementById('termModal');
+  document.getElementById('termTitle').textContent = name;
+  document.getElementById('termDesc').textContent = TERM_DESC[name];
+  termReturn = from;
+  m.hidden = false;
+  requestAnimationFrame(function () { m.classList.add('show'); });
+  document.getElementById('termClose').focus({ preventScroll: true });
+}
+function closeTerm() {
+  var m = document.getElementById('termModal');
+  m.classList.remove('show');
+  setTimeout(function () { m.hidden = true; }, 200);
+  if (termReturn) termReturn.focus({ preventScroll: true });
+}
+function onTerm(e) {
+  var t = e.target.closest && e.target.closest('.term');
+  if (!t) return;
+  if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+  e.preventDefault(); e.stopPropagation();
+  openTerm(t.dataset.term, t);
+}
+document.addEventListener('click', onTerm, true);
+document.addEventListener('keydown', onTerm, true);
+document.getElementById('termClose').addEventListener('click', closeTerm);
+document.getElementById('termModal').addEventListener('click', function (e) { if (e.target === this) closeTerm(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !document.getElementById('termModal').hidden) closeTerm(); });
+
 var KEY = {
   '서연 씨의 목공':       { EX: [3, 6, 8], EE: [1, 5, 7], M: [2, 4, 9] },
   '트레이너 정 씨':       { EX: [2, 5, 9], EE: [1, 3, 7], M: [4, 6, 8] },
@@ -379,7 +441,7 @@ function drawDetail(data) {
       });
     }
     row.appendChild(bar);
-    var desc = document.createElement('p'); desc.className = 'row-desc'; desc.textContent = rowDesc(i, d, pc, total);
+    var desc = document.createElement('p'); desc.className = 'row-desc'; setTerms(desc, rowDesc(i, d, pc, total));
     row.appendChild(desc);
     if (RESULT_TEXT.rows[i].note) {
       var note = document.createElement('p'); note.className = 'row-note'; note.textContent = RESULT_TEXT.rows[i].note;
@@ -453,6 +515,7 @@ function toggle(btn, sec, openText, closeText, onOpen, onClose) {
 }
 var mailModal = document.getElementById('mailModal');
 function openMail() {
+  document.getElementById('mailPdf').hidden = true;
   document.getElementById('mailForm').classList.remove('done');
   document.getElementById('mailMsg').textContent = '';
   document.getElementById('mailMsg').className = 'mail-msg';
@@ -497,13 +560,25 @@ document.getElementById('mailForm').addEventListener('submit', function (e) {
   })
     .then(function (r) { return r.json(); })
     .then(function (j) {
-      if (!j || !j.ok) throw new Error(j && j.error);
+      if (!j || !j.ok) { var er = new Error(j && j.error); er.retryAt = j && j.retryAt; throw er; }
       msg.textContent = '';
       document.getElementById('mailForm').classList.add('done');
       document.getElementById('mailOk').focus({ preventScroll: true });
       input.value = ''; document.getElementById('mailAgree').checked = false;   // 보낸 뒤 입력한 주소를 지움
     })
-    .catch(function () { msg.className = 'mail-msg'; msg.textContent = R.mailFail; send.disabled = false; });
+    .catch(function (err) {
+      msg.className = 'mail-msg';
+      if (err && err.message === 'quota') {
+        // 하루 발송 한도 초과: 다시 보낼 수 있는 예상 시각(이용자 기기의 시간)을 알려 줌
+        var at = err.retryAt ? new Date(err.retryAt) : null;
+        document.getElementById('mailPdf').hidden = false;   // 대신 PDF로 저장할 수 있게 함
+        msg.textContent = at && !isNaN(at) ? R.mailQuota.replace('{시각}', at.toLocaleString('ko-KR',
+          { month: 'long', day: 'numeric', weekday: 'short', hour: 'numeric', minute: '2-digit' })) : R.mailQuotaUnknown;
+      } else {
+        msg.textContent = R.mailFail;
+      }
+      send.disabled = false;
+    });
 });
 
 // 원 그래프를 PNG 그림(base64)으로 바꿉니다. 메일 프로그램은 SVG를 보여 주지 않기 때문입니다.
@@ -545,6 +620,81 @@ function radarPng() {
   });
 }
 
+// ---- 결과를 PDF로 저장 (메일 한도 초과 시 대안) ----
+// html2canvas로 결과 카드와 상세 결과를 그림으로 만든 뒤 jsPDF로 A4 PDF를 만들어 내려받습니다.
+// 두 라이브러리(vendor 폴더)는 PDF 버튼을 누를 때만 불러옵니다.
+function loadScript(src) {
+  return new Promise(function (ok, no) {
+    var sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc);
+  });
+}
+function savePdf() {
+  var R = RESULT_TEXT, btn = document.getElementById('mailPdf'), label = btn.textContent;
+  btn.disabled = true; btn.textContent = R.pdfMaking;
+  var sheet, cuts = [];
+  var libs = (window.html2canvas && window.jspdf) ? Promise.resolve()
+    : loadScript('vendor/html2canvas.min.js').then(function () { return loadScript('vendor/jspdf.umd.min.js'); });
+  Promise.all([libs, radarPng()]).then(function (out) {
+    // 화면 밖에 PDF용 페이지를 만듦: 제목 + 결과 카드(원 그래프는 그림으로) + 상세 결과(막대를 채운 상태)
+    sheet = document.createElement('div');
+    sheet.style.cssText = 'position:fixed;left:-10000px;top:0;width:560px;padding:28px 24px;background:#fff;font-family:inherit;color:#1f2937;';
+    var h = document.createElement('p');
+    h.style.cssText = 'text-align:center;font-weight:700;color:#6b7280;margin:0 0 6px;';
+    h.textContent = R.heading + ' · ' + new Date().toLocaleDateString('ko-KR');
+    sheet.appendChild(h);
+    var card = document.querySelector('.type-card').cloneNode(true);
+    var svg = card.querySelector('svg');
+    if (svg && out[1]) {
+      var img = document.createElement('img'); img.src = 'data:image/png;base64,' + out[1];
+      img.style.cssText = 'display:block;width:340px;margin:0 auto;';
+      svg.parentNode.replaceChild(img, svg);
+    }
+    card.style.boxShadow = 'none'; card.style.border = '1px solid #e6eaf1';
+    sheet.appendChild(card);
+    var det = document.createElement('section'); det.className = 'card';
+    det.style.cssText = 'box-shadow:none;border:1px solid #e6eaf1;margin-top:16px;';
+    var rows = document.getElementById('detailRows').cloneNode(true); rows.removeAttribute('id');
+    rows.querySelectorAll('[data-w]').forEach(function (e) { e.style.transition = 'none'; e.style.width = e.dataset.w + '%'; });
+    det.appendChild(rows); sheet.appendChild(det);
+    sheet.querySelectorAll('.term').forEach(function (e) { e.parentNode.replaceChild(document.createTextNode(e.textContent), e); });   // PDF에는 강조점 없이
+    document.body.appendChild(sheet);
+    var wait = sheet.querySelector('img') && !sheet.querySelector('img').complete
+      ? new Promise(function (ok) { sheet.querySelector('img').onload = ok; }) : Promise.resolve();
+    return wait.then(function () {
+      // 쪽을 나눌 수 있는 위치(상세 결과 각 줄의 위쪽)를 기억해 둠
+      var top = sheet.getBoundingClientRect().top;
+      cuts = [].map.call(sheet.querySelectorAll('.detail-row, .card'), function (e) { return (e.getBoundingClientRect().top - top - 8) * 2; });
+      return html2canvas(sheet, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+    });
+  }).then(function (canvas) {
+    var pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+    var pw = 210, ph = 297, m = 10, w = pw - m * 2;
+    var pxPerMm = canvas.width / w, pageH = Math.floor((ph - m * 2) * pxPerMm), y = 0, first = true;
+    while (y < canvas.height) {           // 길면 여러 쪽으로 나눔
+      var hpx = Math.min(pageH, canvas.height - y);
+      if (y + hpx < canvas.height) {        // 줄 중간이 잘리지 않도록 가장 가까운 줄 경계에서 나눔
+        var best = 0;
+        cuts.forEach(function (c) { if (c > y + pageH * 0.3 && c <= y + hpx && c - y > best) best = c - y; });
+        if (best) hpx = Math.floor(best);
+      }
+      var part = document.createElement('canvas'); part.width = canvas.width; part.height = hpx;
+      part.getContext('2d').drawImage(canvas, 0, y, canvas.width, hpx, 0, 0, canvas.width, hpx);
+      if (!first) pdf.addPage();
+      pdf.addImage(part.toDataURL('image/jpeg', 0.92), 'JPEG', m, m, w, hpx / pxPerMm);
+      y += hpx; first = false;
+    }
+    pdf.save(R.pdfFileName.replace('{날짜}', new Date().toISOString().slice(0, 10)));
+    btn.textContent = label;
+  }).catch(function () {
+    btn.textContent = label;
+    document.getElementById('mailMsg').textContent = R.pdfFail;
+  }).then(function () {
+    btn.disabled = false;
+    if (sheet && sheet.parentNode) sheet.parentNode.removeChild(sheet);
+  });
+}
+document.getElementById('mailPdf').addEventListener('click', savePdf);
+
 // 메일로 보낼 결과: 화면에 보이는 문구를 그대로 모읍니다.
 function mailPayload(email) {
   var res = data.scoring, idx = {}, sanggu = null;
@@ -569,7 +719,7 @@ function mailPayload(email) {
   set('heading', R.heading); set('detailBtn', R.detailOpen); set('mailBtn', R.mailButton);
   set('mailTitle', R.mailTitle); set('mailGuide', R.mailGuide); set('mailAgreeText', R.mailAgree);
   set('mailCancel', R.mailCancel); set('mailSend', R.mailSend);
-  set('mailDoneText', R.mailDone); set('mailOk', R.mailOk);
+  set('mailDoneText', R.mailDone); set('mailOk', R.mailOk); set('mailPdf', R.pdfButton);
   document.getElementById('mailInput').placeholder = R.mailPlaceholder;
 })();
 
@@ -685,7 +835,7 @@ function showResult(data, res) {
   } else {
     document.getElementById('typeCode').textContent = res.type;
     document.getElementById('typeName').textContent = RESULT_TEXT.types[res.type].name;
-    document.getElementById('summary').textContent = withLean(RESULT_TEXT.types[res.type].summary, leanText(data, res.type));
+    setTerms(document.getElementById('summary'), withLean(RESULT_TEXT.types[res.type].summary, leanText(data, res.type)));
     drawDetail(data);
     var det = document.getElementById('detail');
     var segs = function () { return det.querySelectorAll('.split [data-w]'); };
