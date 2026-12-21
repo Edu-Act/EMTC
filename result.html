@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f5d8a">
+<title>EMTC(Educational Mode Tendency Checker) · 검사 결과</title>
+<style>
+  :root {
+    --primary: #2f5d8a;
+    --primary-dark: #234a6f;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #222831;
+    --muted: #5f6b7a;
+    --border: #dde3ea;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+    word-break: keep-all;
+    text-align: justify;
+    text-justify: inter-character;
+    overflow-wrap: break-word;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 20px 16px 32px; }
+  header { text-align: center; padding: 28px 8px 20px; }
+  header h1 { font-size: 1.5rem; line-height: 1.4; color: var(--primary); }
+  header p { font-size: 0.95rem; color: var(--muted); margin-top: 4px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 18px;
+    margin-bottom: 16px;
+  }
+  .card h2 { font-size: 1.1rem; margin-bottom: 12px; color: var(--primary-dark); }
+  .card p + p { margin-top: 10px; }
+  .consent-intro { font-size: 0.95rem; color: var(--muted); margin-bottom: 14px; }
+  dl.consent { border-top: 1px solid var(--border); }
+  dl.consent div { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  dl.consent dt { font-weight: 600; font-size: 0.95rem; }
+  dl.consent dd { font-size: 0.95rem; color: var(--muted); }
+  .notice { margin-top: 14px; font-size: 0.9rem; color: var(--muted); }
+  .agree-box {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 18px; padding: 14px;
+    border: 2px solid var(--border); border-radius: 12px;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: border-color .15s, background .15s;
+  }
+  .agree-box input { width: 20px; height: 20px; accent-color: var(--primary); flex-shrink: 0; }
+  .agree-box span { font-weight: 600; font-size: 1.0rem; }
+  .agree-box:has(input:checked) { border-color: var(--primary); background: #eef3f9; }
+  .actions { margin-top: 26px; }
+  .btn {
+    display: block; width: 100%; min-height: 52px;
+    border: 0; border-radius: 12px;
+    font-size: 1.05rem; font-weight: 700; font-family: inherit;
+    background: var(--primary); color: #fff;
+    cursor: pointer;
+  }
+  .btn:disabled { background: #b5c0cc; cursor: not-allowed; }
+  .btn:not(:disabled):active { background: var(--primary-dark); }
+  .hint { text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+  footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+
+  .type-card { text-align: center; }
+  .type-label { font-size: 0.9rem; color: var(--muted); text-align: center; }
+  .type-code { font-size: 2.4rem; font-weight: 800; color: var(--primary); letter-spacing: 0.05em; line-height: 1.3; text-align: center; margin-top: 4px !important; }
+  .type-name { font-size: 1.15rem; font-weight: 700; text-align: center; margin-top: 2px !important; }
+  .bar-row { margin-bottom: 14px; }
+  .bar-head { display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 4px; }
+  .bar-head b { color: var(--primary-dark); }
+  .bar-track { height: 12px; background: var(--border); border-radius: 6px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--primary); border-radius: 6px; }
+  .tip { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+  dl.modes div { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  dl.modes div:last-child { border-bottom: 0; }
+  dl.modes dt { font-weight: 700; }
+  dl.modes dd { font-size: 0.93rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>검사 결과</h1>
+  </header>
+
+  <div id="validView" hidden>
+    <section class="card type-card">
+      <p class="type-label">나의 교육양태 지향 유형</p>
+      <p class="type-code" id="typeCode"></p>
+      <p class="type-name" id="typeName"></p>
+    </section>
+
+    <section class="card">
+      <h2>양태별 지수</h2>
+      <div id="bars"></div>
+      <p class="tip">세 지수의 합은 100입니다. 각 이야기에서 중요하다고 고른 고려사항 네 개가 어느 교육양태에 속하는지를 바탕으로 계산했습니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>세 교육양태</h2>
+      <dl class="modes">
+        <div><dt>외도교육</dt><dd>세속계를 본위로 하는 교육양태입니다. 입시, 승진, 수입, 남의 인정처럼 교육 바깥의 보상을 중요하게 고려합니다.</dd></div>
+        <div><dt>공덕교육</dt><dd>수도계를 본위로 하는 교육양태입니다. 한 분야의 최고 수준과 탁월성에 이르는 것을 중요하게 고려합니다.</dd></div>
+        <div><dt>내재교육</dt><dd>교육계를 본위로 하는 교육양태입니다. 묻고 배우거나 가르치는 일 그 자체의 즐거움과 보람을 중요하게 고려합니다.</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <section class="card" id="invalidView" hidden>
+    <h2>결과를 판정하기 어렵습니다</h2>
+    <p>응답 가운데 서로 일관되지 않은 부분이 있어 유형을 판정하지 않았습니다. 응답해 주신 내용은 연구 자료로 소중히 활용됩니다.</p>
+  </section>
+
+  <section class="card">
+    <p>참여해 주셔서 감사합니다. 이 결과에는 옳고 그름이 없으며, 교육활동을 바라보는 지향의 차이를 보여 줄 뿐입니다.</p>
+  </section>
+
+  <footer>© EMTC(Educational Mode Tendencies Checker)</footer>
+</div>
+
+<script>
+// 채점 기준: 교육양태지향검사_초안.docx 2판 제3부 (이야기 제목으로 연결)
+// 각 배열은 그 양태에 속하는 고려사항 번호(1~12)
+var KEY = {
+  '지민이의 피아노':      { EX: [1, 5, 9],  EA: [3, 6, 11], EE: [2, 7, 10], M: [4, 8, 12] },
+  '윤 선생님의 수학 수업': { EX: [2, 5, 9],  EA: [4, 7, 11], EE: [1, 6, 10], M: [3, 8, 12] },
+  '은정 씨의 자격증':     { EX: [1, 5, 9],  EA: [2, 6, 10], EE: [3, 7, 11], M: [4, 8, 12] },
+  '요리사 지훈 씨의 선택': { EX: [2, 6, 10], EA: [1, 5, 9],  EE: [4, 7, 11], M: [3, 8, 12] },
+  '하은이의 토요일':      { EX: [4, 7, 11], EA: [1, 5, 9],  EE: [2, 6, 10], M: [3, 8, 12] },
+  '도예가의 제자':        { EX: [3, 7, 11], EA: [2, 6, 10], EE: [1, 5, 9],  M: [4, 8, 12] }
+};
+var RANK_POINTS = [4, 3, 2, 1];
+var DELTA = 10;            // 유형 판정 기준값 δ (잠정)
+var M_LIMIT = 8;           // 무의미 점수 무효 기준
+var MISMATCH_LIMIT = 3;    // 평정-순위 불일치 딜레마 수 무효 기준
+var FLAT_LIMIT = 2;        // 무변별 평정 딜레마 수 무효 기준
+
+var NAMES = { EX: '외도교육', EA: '공덕교육', EE: '내재교육' };
+var TYPES = {
+  EX: '외도교육 지향형', EA: '공덕교육 지향형', EE: '내재교육 지향형',
+  EXA: '외도-공덕 균형 지향형', EAE: '공덕-내재 균형 지향형', EXE: '외도-내재 균형 지향형',
+  EB: '외도-공덕-내재 균형 지향형'
+};
+var PAIR = { 'EA,EX': 'EXA', 'EA,EE': 'EAE', 'EE,EX': 'EXE' };
+
+function modeOf(key, itemNo) {
+  for (var m in key) if (key[m].indexOf(itemNo) !== -1) return m;
+  return null;
+}
+
+function score(data) {
+  var raw = { EX: 0, EA: 0, EE: 0, M: 0 }, mismatch = 0, flat = 0;
+  data.stories.forEach(function (s) {
+    var key = KEY[s.title];
+    s.ranks.forEach(function (itemNo, r) { raw[modeOf(key, itemNo)] += RANK_POINTS[r]; });
+
+    // 평정-순위 불일치: 순위로 고른 문항이 고르지 않은 문항보다 낮게 평정됨
+    var rankedMin = Math.min.apply(null, s.ranks.map(function (n) { return s.ratings[n - 1]; }));
+    var unrankedMax = Math.max.apply(null, s.ratings.filter(function (v, k) { return s.ranks.indexOf(k + 1) === -1; }));
+    if (rankedMin < unrankedMax) mismatch++;
+
+    // 무변별 평정: 12문항 중 11문항 이상이 같은 점수
+    var counts = {};
+    s.ratings.forEach(function (v) { counts[v] = (counts[v] || 0) + 1; });
+    if (Math.max.apply(null, Object.keys(counts).map(function (k) { return counts[k]; })) >= 11) flat++;
+  });
+
+  var valid = raw.M < M_LIMIT && mismatch < MISMATCH_LIMIT && flat < FLAT_LIMIT;
+  var sum = raw.EX + raw.EA + raw.EE;
+  var idx = {};
+  ['EX', 'EA', 'EE'].forEach(function (m) { idx[m] = sum ? raw[m] / sum * 100 : 0; });
+
+  var order = ['EX', 'EA', 'EE'].sort(function (a, b) { return idx[b] - idx[a]; });
+  var type;
+  if (idx[order[0]] - idx[order[2]] < DELTA) type = 'EB';
+  else if (idx[order[0]] - idx[order[1]] >= DELTA) type = order[0];
+  else type = PAIR[[order[0], order[1]].sort().join(',')];
+
+  return { raw: raw, index: idx, type: type, valid: valid,
+           checks: { mScore: raw.M, mismatch: mismatch, flat: flat } };
+}
+
+var data = null;
+try { data = JSON.parse(localStorage.getItem('emtc_result') || 'null'); } catch (e) {}
+if (!data || !data.stories) {
+  location.replace('index.html');
+} else {
+  var res = score(data);
+  try {
+    data.scoring = res;
+    localStorage.setItem('emtc_result', JSON.stringify(data));
+  } catch (e) {}
+
+  if (!res.valid) {
+    document.getElementById('invalidView').hidden = false;
+  } else {
+    document.getElementById('validView').hidden = false;
+    document.getElementById('typeCode').textContent = res.type;
+    document.getElementById('typeName').textContent = TYPES[res.type];
+    var bars = document.getElementById('bars');
+    ['EX', 'EA', 'EE'].forEach(function (m) {
+      var v = Math.round(res.index[m]);
+      var row = document.createElement('div'); row.className = 'bar-row';
+      var head = document.createElement('div'); head.className = 'bar-head';
+      var n = document.createElement('span'); n.textContent = NAMES[m] + ' (' + m + ')';
+      var val = document.createElement('b'); val.textContent = v;
+      head.appendChild(n); head.appendChild(val);
+      var track = document.createElement('div'); track.className = 'bar-track';
+      var fill = document.createElement('div'); fill.className = 'bar-fill'; fill.style.width = res.index[m] + '%';
+      track.appendChild(fill);
+      row.appendChild(head); row.appendChild(track);
+      bars.appendChild(row);
+    });
+  }
+}
+</script>
+</body>
+</html>

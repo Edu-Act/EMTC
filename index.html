@@ -1,435 +1,88 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EMTC(Educational Mode Tendency Checker)</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --ink:      #1a1a2e;
-      --ink-mid:  #3d3d5c;
-      --ink-soft: #6b6b8a;
-      --accent:   #4a6fa5;
-      --accent-lt:#e8edf5;
-      --divider:  #d0d5e0;
-      --bg:       #f4f5f8;
-      --card-bg:  #ffffff;
-    }
-
-    body {
-      font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
-      background: var(--bg);
-      min-height: 100vh;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      padding: 48px 24px;
-    }
-
-    /* ── 본문 카드 ── */
-    .card {
-      background: var(--card-bg);
-      border-radius: 4px;
-      border-top: 4px solid var(--accent);
-      max-width: 920px; width: 100%;
-      padding: 32px 40px 32px;
-      box-shadow: 0 2px 16px rgba(26,26,46,.08), 0 1px 4px rgba(26,26,46,.06);
-      position: relative;
-    }
-
-    /* 관리자 트리거 */
-    .expand-icon {
-      position: absolute; top: 12px; right: 14px;
-      font-size: 16px; color: var(--ink-soft);
-      cursor: pointer; text-decoration: none; transition: color .2s;
-    }
-    .expand-icon:hover { color: var(--ink); }
-
-    /* 인사말 */
-    .greeting {
-      font-size: 15px; font-weight: 500;
-      color: var(--ink); margin-bottom: 3px;
-    }
-
-    .divider {
-      border: none; border-top: 1px solid var(--divider);
-      margin: 16px 0 20px;
-    }
-
-    /* 본문 */
-    .body-text {
-      font-size: 14px; line-height: 1.8;
-      color: var(--ink-mid);
-      text-align: justify; word-break: keep-all;
-    }
-    .body-text p { margin-bottom: 14px; text-indent: 1em; }
-    .body-text p:last-child { margin-bottom: 0; }
-
-    /* 서명 */
-    .signature {
-      margin-top: 20px; text-align: right;
-      font-size: 14px; color: var(--ink-soft);
-    }
-
-    /* 참고문헌 */
-    .references {
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid var(--divider);
-      font-size: 12.5px; line-height: 1.9;
-      color: var(--ink-soft);
-    }
-
-    /* ── 로그인 카드 ── */
-    .login-card {
-      background: var(--card-bg);
-      border-radius: 4px;
-      max-width: 920px; width: 100%;
-      margin-top: 14px;
-      padding: 24px 40px;
-      box-shadow: 0 2px 16px rgba(26,26,46,.08), 0 1px 4px rgba(26,26,46,.06);
-      display: flex; align-items: center;
-      justify-content: center; gap: 48px;
-    }
-
-    .login-fields { display: flex; flex-direction: column; gap: 18px; }
-
-    .login-row { display: flex; align-items: center; gap: 16px; }
-
-    .login-row label {
-      font-family: 'Noto Sans KR', sans-serif;
-      font-size: 12px; font-weight: 600;
-      color: var(--ink-soft);
-      letter-spacing: .08em;
-      width: 52px; flex-shrink: 0;
-      text-transform: uppercase;
-    }
-
-    .login-row input {
-      width: 230px;
-      border: none; border-bottom: 1.5px solid var(--divider);
-      outline: none;
-      font-family: 'Noto Sans KR', sans-serif;
-      font-size: 14px; padding: 5px 2px;
-      background: transparent; color: var(--ink);
-      transition: border-color .2s;
-    }
-    .login-row input:focus { border-bottom-color: var(--accent); }
-
-    /* Log-in 버튼 */
-    .login-btn {
-      width: 76px; height: 76px;
-      border-radius: 50%;
-      border: 2px solid var(--accent);
-      background: var(--accent);
-      font-family: 'Noto Sans KR', sans-serif;
-      font-size: 13px; font-weight: 600;
-      color: #fff; cursor: pointer;
-      transition: background .2s, box-shadow .2s;
-      box-shadow: 0 2px 8px rgba(74,111,165,.30);
-      flex-shrink: 0;
-    }
-    .login-btn:hover {
-      background: #3a5c8f;
-      box-shadow: 0 4px 14px rgba(74,111,165,.40);
-    }
-    .login-btn:disabled { opacity: .5; cursor: default; }
-
-    /* ── 로그인 오류 모달 ── */
-    .error-modal-overlay {
-      display: none; position: fixed; inset: 0;
-      background: rgba(26,26,46,.45); z-index: 1100;
-      align-items: center; justify-content: center;
-      backdrop-filter: blur(2px);
-    }
-    .error-modal-overlay.active { display: flex; }
-
-    .error-modal {
-      background: var(--card-bg);
-      border-top: 4px solid #c0392b;
-      border-radius: 4px;
-      padding: 36px 44px 32px;
-      width: 420px; max-width: 90vw;
-      text-align: center;
-      box-shadow: 0 8px 32px rgba(26,26,46,.18);
-    }
-    .error-modal-icon {
-      font-size: 36px; margin-bottom: 12px; color: #c0392b;
-    }
-    .error-modal-msg {
-      font-size: 15px; line-height: 1.7;
-      color: var(--ink-mid); margin-bottom: 24px;
-      word-break: keep-all;
-    }
-    .error-modal-btn {
-      display: inline-block;
-      padding: 10px 36px;
-      font-family: 'Noto Sans KR', sans-serif;
-      font-size: 14px; font-weight: 600;
-      border-radius: 4px; cursor: pointer;
-      background: #c0392b; border: 1.5px solid #c0392b; color: #fff;
-      box-shadow: 0 2px 8px rgba(192,57,43,.25);
-      transition: all .2s;
-    }
-    .error-modal-btn:hover { background: #a93226; border-color: #a93226; }
-
-    /* 안내 */
-    .notice {
-      margin-top: 16px;
-      font-size: 13px; color: var(--ink-soft);
-      max-width: 1076px; width: 100%; text-align: center;
-    }
-    .notice a { color: var(--accent); text-decoration: none; }
-    .notice a:hover { text-decoration: underline; }
-
-    /* ── Admin Modal ── */
-    .modal-overlay {
-      display: none; position: fixed; inset: 0;
-      background: rgba(26,26,46,.45); z-index: 1000;
-      align-items: center; justify-content: center;
-      backdrop-filter: blur(2px);
-    }
-    .modal-overlay.active { display: flex; }
-
-    .modal {
-      background: var(--card-bg);
-      border-top: 4px solid var(--accent);
-      border-radius: 4px;
-      padding: 36px 44px 32px;
-      width: 480px; max-width: 94vw;
-      position: relative;
-      box-shadow: 0 8px 32px rgba(26,26,46,.18);
-    }
-    .modal-close {
-      position: absolute; top: 14px; right: 18px;
-      font-size: 20px; color: var(--ink-soft);
-      cursor: pointer; background: none; border: none;
-      line-height: 1; transition: color .15s;
-    }
-    .modal-close:hover { color: var(--ink); }
-
-    .modal-title {
-      font-family: 'Noto Serif KR', serif;
-      font-size: 18px; font-weight: 700;
-      color: var(--ink); margin-bottom: 20px;
-    }
-
-    .modal-field { margin-bottom: 16px; }
-    .modal-field label {
-      display: block;
-      font-family: 'Noto Sans KR', sans-serif;
-      font-size: 12px; font-weight: 600;
-      color: var(--ink-soft); letter-spacing: .06em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .modal-field input {
-      width: 100%; border: none;
-      border-bottom: 1.5px solid var(--divider);
-      background: transparent;
-      font-family: 'Noto Sans KR', sans-serif;
-      font-size: 15px; padding: 8px 2px;
-      outline: none; color: var(--ink); transition: border-color .2s;
-    }
-    .modal-field input::placeholder { color: #bbb; }
-    .modal-field input:focus { border-bottom-color: var(--accent); }
-
-    .modal-error {
-      color: #c0392b; font-size: 13px;
-      min-height: 18px; margin-bottom: 4px;
-    }
-
-    .modal-actions { display: flex; gap: 12px; margin-top: 24px; }
-    .modal-actions button {
-      flex: 1; padding: 12px 0;
-      font-family: 'Noto Sans KR', sans-serif;
-      font-size: 14px; font-weight: 600;
-      border-radius: 4px; cursor: pointer; transition: all .2s;
-    }
-    .btn-cancel {
-      background: #fff; border: 1.5px solid var(--divider); color: var(--ink-mid);
-    }
-    .btn-cancel:hover { background: var(--bg); }
-    .btn-confirm {
-      background: var(--accent); border: 1.5px solid var(--accent); color: #fff;
-      box-shadow: 0 2px 8px rgba(74,111,165,.25);
-    }
-    .btn-confirm:hover { background: #3a5c8f; border-color: #3a5c8f; }
-    .btn-confirm:disabled { opacity: .5; cursor: default; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f5d8a">
+<title>EMTC(Educational Mode Tendency Checker)</title>
+<link rel="stylesheet" href="fonts/pretendardvariable-dynamic-subset.css">
+<style>
+  :root {
+    --primary: #2f5d8a;
+    --primary-dark: #234a6f;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #222831;
+    --muted: #5f6b7a;
+    --border: #dde3ea;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    letter-spacing: -0.01em;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+    /* 양쪽 정렬은 유지하되, 어절 단위 줄바꿈(keep-all) 때문에 생기던 넓은 띄어쓰기 간격을 없앰 */
+    word-break: normal;
+    line-break: strict;
+    text-align: justify;
+    overflow-wrap: break-word;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .wrap {
+    max-width: 560px; margin: 0 auto; padding: 20px 16px;
+    min-height: 100vh;
+    min-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  header { text-align: center; padding: 28px 8px 20px; }
+  header h1 { font-size: 1.5rem; line-height: 1.4; color: var(--primary); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 18px;
+    margin-bottom: 16px;
+  }
+  .card p + p { margin-top: 10px; }
+  .actions { margin-top: 26px; }
+  .btn {
+    display: block; width: 100%; min-height: 52px;
+    border: 0; border-radius: 12px;
+    font-size: 1.05rem; font-weight: 700; font-family: inherit;
+    background: var(--primary); color: #fff;
+    cursor: pointer;
+  }
+  .btn:active { background: var(--primary-dark); }
+  footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 80px; }
+</style>
 </head>
 <body>
+<div class="wrap">
+  <header>
+    <h1>교육양태 지향성 검사</h1>
+  </header>
 
-  <!-- 본문 카드 -->
-  <div class="card">
-    <a class="expand-icon" href="#" title="관리자 로그인" id="adminTrigger">↗</a>
-    <p class="greeting">&nbsp &nbsp 안녕하세요.</p><br>
-    <div class="body-text">
-      <p>델파이 조사에 참여해주셔서 감사합니다. 본 델파이 조사는 선행연구(김종수, 이지산, 2025, 2026a, 2026b)에서 탐색된 교육활동의 식별 및 평정을 위한 지표에 대한 전문가 의견을 묻기 위한 것으로, 총 5회의 델파이 설문이 예정되어 있습니다. 이중 1차 설문은 기 탐색된 교육활동 평정 지표를 보강하기 위해 교육활동을 식별 및 평정하기 위한 추가 지표를 수합하기 위한 것으로 자유 기술식으로 진행됩니다. 2차 설문은 기 탐색된 교육활동 평정 지표에 패널의 추가 지표를 종합한 후 교육활동 평정에 있어서 각 지표의 적절성 여부를 Likert 척도를 사용하여 응답하는 형식으로 되어 있습니다. 이어지는 3차와 4차 설문은 2차 설문과 마찬가지로 교육활동 평정에 있어서 각 지표의 적절성 여부를 Likert 척도를 사용하여 응답하는 형식으로 진행되며, 직전 델파이 설문의 결과(중앙값, 4분위 범위, CVR 등)가 환류됩니다. 마지막 5차 설문은 델파이 조사를 통해 정련된 교육활동 평정 지표별 가중치 설정을 위한 것으로, 교육활동 평정을 위한 도구 제작에 활용될 예정입니다.</p>
-      <p>각 회차의 델파이 설문은 본 사이트에서 이루어지며, 설문의 결과는 오직 연구를 위해서만 사용될 것을 약속드립니다. 설문을 위해 아래 로그인 창에 전자우편으로 안내된 사용자 e-mail 주소와 비밀번호를 입력후 로그인해주세요.(비밀번호 분실, 설문 과정의 오류 등은 <a href="mailto:nicobass5735@gmail.com">nicobass5735@gmail.com</a> 으로 알려주시면 최대한 빠르게 조치하고 조치 결과를 e-mail로 안내하겠습니다.)</p>
-      <p>교육본위론의 발전을 위하여 1차 델파이 설문부터 5차 델파이 설문까지 긴 여정에 함께 해주셔서 다시 한번 감사드립니다.</p>
-    </div>
-    <div class="signature">연구자 김종수, 이지산 올림</div>
-    <div class="references">
-      김종수, 이지산(2025). 교육활동 평정 지표의 탐색. <b>교육원리연구</b>, <b>30</b>(1), 23-66.<br>
-      김종수, 이지산(2026a). 하화활동 평정을 위한 지표의 탐색. <b>교육원리연구</b>, <b>31</b>(1), 31-69.<br>
-      김종수, 이지산(2026b). 상구활동 평정을 위한 지표의 탐색. <b>교육원리연구</b>, <b>31</b>(2), 23-66.
-    </div>
+  <section class="card">
+    <p>검사에 참여해주셔서 감사합니다. </p>
+    <p>우리는 일상에서 다양한 사람들과의 만남 속에서 교육활동을 전개하고 있고, 그 목적과 의도가 지향하는 바가 서로 다를 수 있습니다. 본 검사는 교육활동과 관련하여, 우리가 어떠한 지향성을 지니고 일상의 교육활동을 수행하는지에 대한 것으로, 본 검사에서 제시하는 질문에 대한 정답은 없습니다. 또한 응답에 대한 옳고 그름에 대한 판단도 수행하지 않습니다. </p>
+    <p>본 검사의 결과는 교육활동 지향의 다양성에 대한 연구를 위한 자료로 수집 및 이용될 수 있습니다. 아래의 개인정보 수집 및 이용과 관련된 내용을 숙지하시고 개인정보 수집·이용에 동의하시면 검사가 진행됩니다.</p>
+  </section>
+
+  <div class="actions">
+    <button type="button" class="btn" id="nextBtn">다&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp음</button>
   </div>
 
-  <!-- 로그인 카드 -->
-  <div class="login-card">
-    <div class="login-fields">
-      <div class="login-row">
-        <label>E-MAIL</label>
-        <input type="email" id="panelEmail" placeholder="" autocomplete="username" />
-      </div>
-      <div class="login-row">
-        <label>P/W</label>
-        <input type="password" id="panelPw" placeholder="" autocomplete="current-password" />
-      </div>
-    </div>
-    <button class="login-btn" id="panelLoginBtn">Log-in</button>
-  </div>
+  <footer>© EMTC(Educational Mode Tendencies Checker)</footer>
+</div>
 
-  <!-- 로그인 오류 모달 -->
-  <div class="error-modal-overlay" id="loginErrorModal">
-    <div class="error-modal">
-      <div class="error-modal-icon">⚠</div>
-      <p class="error-modal-msg" id="loginErrorMsg"></p>
-      <button class="error-modal-btn" id="loginErrorCloseBtn">확인</button>
-    </div>
-  </div>
-
-  <!-- Admin Login Modal -->
-  <div class="modal-overlay" id="adminModal">
-    <div class="modal">
-      <button class="modal-close" id="modalClose">×</button>
-      <div class="modal-title">관리자 로그인</div>
-      <div class="modal-field">
-        <label>E-MAIL</label>
-        <input type="email" id="adminEmail" placeholder="이메일 주소" autocomplete="username" />
-      </div>
-      <div class="modal-field">
-        <label>PASSWORD</label>
-        <input type="password" id="adminPw" placeholder="패스워드" autocomplete="current-password" />
-      </div>
-      <p class="modal-error" id="adminError"></p>
-      <div class="modal-actions">
-        <button class="btn-cancel" id="modalCancel">취소</button>
-        <button class="btn-confirm" id="modalConfirm">로그인</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const ADMIN_GAS = 'https://script.google.com/macros/s/AKfycbzNYTtyUdBwiNVQkL0uX0sANUfg-Clb643iLxGaoVppkaNfBO3HvRZbebH3eOoel3clVg/exec';
-    const PANEL_GAS = 'https://script.google.com/macros/s/AKfycbz8foSb3JUvHQRH3Oveylng4W2XRDQvGtPH-v3IWb6_-0Vn2JY_7VH6vBAS5b83_xBeGw/exec';
-
-    /* ── 로그인 오류 모달 ── */
-    const loginErrorModal   = document.getElementById('loginErrorModal');
-    const loginErrorMsg     = document.getElementById('loginErrorMsg');
-    const loginErrorCloseBtn = document.getElementById('loginErrorCloseBtn');
-
-    function showLoginError(msg) {
-      loginErrorMsg.textContent = msg;
-      loginErrorModal.classList.add('active');
-    }
-    function closeLoginError() {
-      loginErrorModal.classList.remove('active');
-    }
-    loginErrorCloseBtn.addEventListener('click', closeLoginError);
-    loginErrorModal.addEventListener('click', e => { if (e.target === loginErrorModal) closeLoginError(); });
-
-    /* ── 패널 로그인 ── */
-    const panelLoginBtn = document.getElementById('panelLoginBtn');
-
-    async function doPanelLogin() {
-      const email = document.getElementById('panelEmail').value.trim();
-      const pw    = document.getElementById('panelPw').value;
-      if (!email || !pw) { showLoginError('이메일과 패스워드를 입력해주세요.'); return; }
-      panelLoginBtn.disabled = true; panelLoginBtn.textContent = '확인 중…';
-      try {
-        const res = await fetch(PANEL_GAS, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'verifyPanel', email, password: pw }),
-          redirect: 'follow'
-        });
-        const data = await res.json();
-        if (data.status !== 'ok') {
-          showLoginError(data.message || '인증에 실패했습니다.');
-          return;
-        }
-        sessionStorage.setItem('panelEmail', email);
-        sessionStorage.setItem('panelNo',    data.panel_no || '');
-        sessionStorage.setItem('panelData',  JSON.stringify(data.panelData || {}));
-        location.href = data.firstLogin ? 'pass_change.html' : 'select_delphi.html';
-      } catch(err) {
-        showLoginError('인증 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.');
-        console.error(err);
-      } finally {
-        panelLoginBtn.disabled = false; panelLoginBtn.textContent = 'Log-in';
-      }
-    }
-
-    panelLoginBtn.addEventListener('click', doPanelLogin);
-    ['panelEmail','panelPw'].forEach(id =>
-      document.getElementById(id).addEventListener('keydown', e => { if (e.key==='Enter') doPanelLogin(); })
-    );
-
-    /* ── 관리자 모달 ── */
-    const trigger    = document.getElementById('adminTrigger');
-    const modal      = document.getElementById('adminModal');
-    const closeBtn   = document.getElementById('modalClose');
-    const cancelBtn  = document.getElementById('modalCancel');
-    const confirmBtn = document.getElementById('modalConfirm');
-    const emailInput = document.getElementById('adminEmail');
-    const pwInput    = document.getElementById('adminPw');
-    const errorEl    = document.getElementById('adminError');
-
-    const openModal  = e => { e.preventDefault(); errorEl.textContent=''; modal.classList.add('active'); emailInput.focus(); };
-    const closeModal = () => { modal.classList.remove('active'); emailInput.value=''; pwInput.value=''; errorEl.textContent=''; };
-
-    trigger.addEventListener('click', openModal);
-    closeBtn.addEventListener('click', closeModal);
-    cancelBtn.addEventListener('click', closeModal);
-    modal.addEventListener('click', e => { if(e.target===modal) closeModal(); });
-    document.addEventListener('keydown', e => { if(e.key==='Escape') { closeModal(); closeLoginError(); } });
-
-    async function doAdminLogin() {
-      const email = emailInput.value.trim();
-      const pw    = pwInput.value;
-      if (!email || !pw) { errorEl.textContent='이메일과 패스워드를 입력해주세요.'; return; }
-      confirmBtn.disabled=true; confirmBtn.textContent='확인 중…'; errorEl.textContent='';
-      try {
-        const res = await fetch(ADMIN_GAS, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'verifyAdmin', email, password: pw }),
-          redirect: 'follow'
-        });
-        const data = await res.json();
-        if (data.status !== 'ok') {
-          errorEl.textContent = data.message || '인증에 실패했습니다.';
-          return;
-        }
-        sessionStorage.setItem('adminEmail', email);
-        location.href = data.firstLogin ? '/admin_mng/admin_pass_change.html' : '/admin_mng/admin_mng-intro.html';
-      } catch(err) {
-        errorEl.textContent='인증 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.';
-        console.error(err);
-      } finally {
-        confirmBtn.disabled=false; confirmBtn.textContent='로그인';
-      }
-    }
-
-    confirmBtn.addEventListener('click', doAdminLogin);
-    [emailInput, pwInput].forEach(el =>
-      el.addEventListener('keydown', e => { if(e.key==='Enter') doAdminLogin(); })
-    );
-  </script>
+<script>
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    location.href = 'agree.html';
+  });
+</script>
 </body>
 </html>
