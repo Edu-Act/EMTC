@@ -70,13 +70,13 @@
 <body>
 <div class="topbar">
   <div class="topbar-inner">
-    <div class="progress-label">교육학 용어 설명</div>
+    <div class="progress-label" data-text="terms.topbar"></div>
     <div class="progress"><div class="progress-fill" style="width: 0%"></div></div>
   </div>
 </div>
 <div class="wrap">
   <section class="card">
-    <p>이 검사에는 일곱 개의 짧은 이야기가 있습니다. 각 이야기에는 "품위", "상구활동", "하화활동", "스승", "제자", "체득" 등의 교육학 고유 용어가 포함되어 있습니다. 해당 용어의 의미는 아래에 간략히 제시되어 있으며, 검사 중에도 해당 용어를 클릭하면 해당 용어의 의미를 확인하실 수 있습니다.</p>
+    <p data-text="terms.intro"></p>
   </section>
 
   <section class="card">
@@ -84,13 +84,13 @@
   </section>
 
   <div class="actions">
-    <button type="button" class="btn" id="okBtn">다&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;음</button>
+    <button type="button" class="btn" id="okBtn" data-text="common.next"></button>
   </div>
 
-  <footer>© EMTC(Educational Mode Tendencies Checker)</footer>
+  <footer data-text="common.footer"></footer>
 </div>
 
-<script src="terms.js"></script>
+<script src="contents.js"></script>
 <script>
   try {
     if (!sessionStorage.getItem('emtc_consent')) location.replace('index.html');

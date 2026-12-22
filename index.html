@@ -66,22 +66,18 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>교육양태 지향성 검사</h1>
+    <h1 data-text="index.title"></h1>
   </header>
-  <section class="card">
-  <p>우리는 가정, 학교, 일터 등 여러 곳에서 교육활동을 수행합니다. 그런데 같은 교육활동이라도 수행하는 사람마다 그 목적과 의도가 다를 수 있습니다.</p>
-  <p>이 검사는 여러분이 교육활동에서 무엇을 중요하게 여기는지 알아봅니다. 일상에서 겪을 법한 일곱 개의 이야기를 읽고, 각 이야기마다 세 가지 질문에 답하시면 됩니다.</p>
-  <p>응답은 추후 교육활동 지향 성향의 다양성과 관련한 연구의 자료로 쓰일 수 있습니다. 제시되는 질문에 정답은 없으며, 응답의 옳고 그름도 판단하지 않습니다. 떠오르는 생각대로 솔직하게 답해 주세요.</p>
-  <p>다음 화면에서 개인정보 수집 및 이용에 동의하시면 검사가 시작됩니다.</p>
-  </section>
+  <section class="card" data-paras="index.paragraphs"></section>
 
   <div class="actions">
-    <button type="button" class="btn" id="nextBtn">다&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp음</button>
+    <button type="button" class="btn" id="nextBtn" data-text="common.next"></button>
   </div>
 
-  <footer>© EMTC(Educational Mode Tendencies Checker)</footer>
+  <footer data-text="common.footer"></footer>
 </div>
 
+<script src="contents.js"></script>
 <script>
   document.getElementById('nextBtn').addEventListener('click', function () {
     location.href = 'agree.html';

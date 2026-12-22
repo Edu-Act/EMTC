@@ -203,21 +203,20 @@
     </form>
   </div>
 
-  <footer>© EMTC(Educational Mode Tendencies Checker)</footer>
+  <footer data-text="common.footer"></footer>
 </div>
 
 <div class="modal" id="termModal" hidden role="dialog" aria-modal="true" aria-labelledby="termTitle">
   <div class="modal-box">
     <h4 id="termTitle"></h4>
     <p id="termDesc"></p>
-    <button type="button" class="modal-close" id="termClose">닫기</button>
+    <button type="button" class="modal-close" id="termClose" data-text="common.close"></button>
   </div>
 </div>
 
-<script src="terms.js"></script>
-<script src="result.js"></script>
+<script src="contents.js"></script>
 <script>
-// ---- 교육학 용어 설명 (terms.js 공용, 검사 화면과 같은 방식) ----
+// ---- 교육학 용어 설명 (contents.js의 TERMS, 검사 화면과 같은 방식) ----
 var TERM_DESC = {};
 TERMS.forEach(function (t) { TERM_DESC[t.term] = t.desc; });
 var TERM_RE = new RegExp('(' + Object.keys(TERM_DESC).sort(function (a, b) { return b.length - a.length; }).join('|') + ')');

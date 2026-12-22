@@ -83,44 +83,44 @@
 <body>
 <div class="topbar">
   <div class="topbar-inner">
-    <div class="progress-label">검사 방법 안내</div>
+    <div class="progress-label" data-text="guide.topbar"></div>
     <div class="progress"><div class="progress-fill" style="width: 0%"></div></div>
   </div>
 </div>
 <div class="wrap">
   <section class="card">
-    <p>이 검사는 일곱 개의 짧은 이야기를 읽고 각 이야기에 포함된 딜레마 상황의 해결을 위한 결정과, 이러한 결정에 있어서 요구되는 고려사항들을 선택하는 형태로 수행됩니다. 제시되는 이야기에는 정답이 없으며, 이야기를 듣고, 아래의 검사 방법에 따라 검사를 수행하시면 됩니다.</p>
+    <p data-text="guide.intro"></p>
   </section>
 
   <section class="card">
     <ol class="steps">
       <li>
-        <strong>딜레마 해결 방향 선택</strong>
-        이야기 속 인물이 딜레마 해결을 위해 어떠한 선택을 하여야 할지를 고르십시오.
+        <strong data-text="guide.steps.0.title"></strong>
+        <span data-text="guide.steps.0.desc"></span>
       </li>
       <li>
-        <strong>고려사항 평정</strong>
-        딜레마 해결을 위한 선택에 있어서 제시되는 9개의 고려사항이 각각 얼마나 중요한지를 평정하십시오. 평정은 아래와 같이 5단계로 구성되어 있습니다.
+        <strong data-text="guide.steps.1.title"></strong>
+        <span data-text="guide.steps.1.desc"></span>
         <div class="rate" id="ratePractice"></div>
-        <p class="rate-tip">버튼을 눌러 미리 연습해 볼 수 있습니다. 다시 누르면 선택이 취소됩니다.</p>
+        <p class="rate-tip" data-text="guide.rateTip"></p>
       </li>
       <li>
-        <strong>중요한 고려사항 순위</strong>
-        [질문-2]에서 중요성을 평정한 9개의 고려사항 가운데 가장 중요하다고 생각되는 항목부터 네번째로 중요하다고 생각하는 항목을 차례로 선택하십시오.
+        <strong data-text="guide.steps.2.title"></strong>
+        <span data-text="guide.steps.2.desc"></span>
       </li>
     </ol>
   </section>
 
   <div class="actions">
-    <button type="button" class="btn" id="okBtn">검사 시작</button>
+    <button type="button" class="btn" id="okBtn" data-text="guide.start"></button>
   </div>
 
-  <footer>© EMTC(Educational Mode Tendencies Checker)</footer>
+  <footer data-text="common.footer"></footer>
 </div>
 
-<script src="e_test.js"></script>
+<script src="contents.js"></script>
 <script>
-  // 질문-2 평정 버튼 연습: 문구는 e_test.js의 SCALE_LABELS를 그대로 사용 (점수 5~1은 그대로, 화면에는 문구만 표시)
+  // 질문-2 평정 버튼 연습: 문구는 contents.js의 SCALE_LABELS를 그대로 사용 (점수 5~1은 그대로, 화면에는 문구만 표시)
   (function () {
     var row = document.getElementById('ratePractice'), cur = null;
     [5, 4, 3, 2, 1].forEach(function (v) {

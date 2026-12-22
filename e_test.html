@@ -117,7 +117,7 @@
 <body>
 <div class="topbar">
   <div class="topbar-inner">
-    <div class="progress-label"><span id="progText">이야기 1 / 7</span></div>
+    <div class="progress-label"><span id="progText"></span></div>
     <div class="progress"><div class="progress-fill" id="progFill"></div></div>
   </div>
 </div>
@@ -129,37 +129,36 @@
   </section>
 
   <section class="card" id="secChoice">
-    <h3><span class="qno">질문-1</span><span id="choiceQ"></span></h3>
+    <h3><span class="qno" data-text="test.q1Label"></span><span id="choiceQ"></span></h3>
     <div class="choices" id="choices"></div>
   </section>
 
   <section class="card" id="secRate">
-    <h3><span class="qno">질문-2</span><span>결정을 내리는 데 있어서 아래 고려사항의 중요성을 평정해주세요.<span class="q-note">(모든 항목의 중요성을 결정해야 합니다)</span></span></h3>
+    <h3><span class="qno" data-text="test.q2Label"></span><span><span data-text="test.q2Text"></span><span class="q-note" data-text="test.q2Note"></span></span></h3>
     <div id="items"></div>
   </section>
 
   <section class="card" id="secRank">
-    <h3><span class="qno">질문-3</span><span>[질문-2]에서 평정한 고려사항 중에서 가장 중요한 것부터 순서대로 선택해주세요.<span class="q-note">(항목 선택후 다시 클릭하면 선택이 취소됩니다.)</span></span></h3>
+    <h3><span class="qno" data-text="test.q3Label"></span><span><span data-text="test.q3Text"></span><span class="q-note" data-text="test.q3Note"></span></span></h3>
     <div id="ranks"></div>
   </section>
 
   <p class="error" id="errMsg" role="alert"></p>
   <div class="nav">
-    <button type="button" class="btn" id="nextBtn">다&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;음</button>
+    <button type="button" class="btn" id="nextBtn"></button>
   </div>
 
-  <footer>© EMTC(Educational Mode Tendencies Checker)</footer>
+  <footer data-text="common.footer"></footer>
 </div>
 
 <div class="modal" id="termModal" hidden role="dialog" aria-modal="true" aria-labelledby="termTitle">
   <div class="modal-box">
     <h4 id="termTitle"></h4>
     <p id="termDesc"></p>
-    <button type="button" class="modal-close" id="termClose">닫기</button>
+    <button type="button" class="modal-close" id="termClose" data-text="common.close"></button>
   </div>
 </div>
-<script src="terms.js"></script>
-<script src="e_test.js"></script>
+<script src="contents.js"></script>
 <script>
 var SCALE = [5, 4, 3, 2, 1];
 
@@ -238,13 +237,14 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$
 
 function render() {
   var s = STORIES[state.idx], a = state.answers[state.idx], n = state.idx + 1;
-  $('progText').textContent = '이야기 ' + n + ' / ' + STORIES.length;
+  var T = PAGE_TEXT.test;
+  $('progText').textContent = T.progress.replace('{번호}', n).replace('{전체}', STORIES.length);
   $('progFill').style.width = (n / STORIES.length * 100) + '%';
-  $('storyTitle').textContent = '이야기 ' + n + '. ' + s.title;
+  $('storyTitle').textContent = T.storyTitle.replace('{번호}', n).replace('{제목}', s.title);
   setTerms($('storyText'), s.text);
   $('choiceQ').textContent = s.question;   // 질문-1: 용어 설명 없음
   $('errMsg').textContent = '';
-  $('nextBtn').textContent = state.idx === STORIES.length - 1 ? '제출하기' : '다\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0음';
+  $('nextBtn').textContent = (state.idx === STORIES.length - 1 ? T.submit : PAGE_TEXT.common.next).replace(/ /g, '\u00a0');
 
   var ch = $('choices'); ch.innerHTML = '';
   s.options.forEach(function (opt, i) {
@@ -463,9 +463,9 @@ function validate() {
   var a = state.answers[state.idx], first = null, msg = '';
   document.querySelectorAll('.missing').forEach(function (e) { e.classList.remove('missing'); });
   function mark(id, m) { $(id).classList.add('missing'); if (!first) { first = $(id); msg = m; } }
-  if (a.choice === null) mark('secChoice', '질문-1: 행동을 하나 골라 주십시오.');
-  a.ratings.forEach(function (v, k) { if (v === null) mark('item' + k, '질문-2: 모든 고려사항의 중요도를 표시해 주십시오.'); });
-  a.ranks.forEach(function (v, r) { if (v === null) mark('rank' + r, '질문-3: 네 개의 순위를 모두 골라 주십시오.'); });
+  if (a.choice === null) mark('secChoice', PAGE_TEXT.test.errChoice);
+  a.ratings.forEach(function (v, k) { if (v === null) mark('item' + k, PAGE_TEXT.test.errRate); });
+  a.ranks.forEach(function (v, r) { if (v === null) mark('rank' + r, PAGE_TEXT.test.errRank); });
   if (first) {
     $('errMsg').textContent = msg;
     first.scrollIntoView({ behavior: 'smooth', block: 'center' });
