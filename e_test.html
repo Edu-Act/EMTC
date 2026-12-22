@@ -203,7 +203,6 @@ function withTerms(text) {
   return frag;
 }
 function setTerms(node, text) { node.textContent = ''; node.appendChild(withTerms(text)); }
-function spanTerms(cls, text) { var s = el('span', cls); s.appendChild(withTerms(text)); return s; }
 
 var termReturn = null;
 function openTerm(name, from) {
@@ -240,7 +239,7 @@ function render() {
   $('progFill').style.width = (n / STORIES.length * 100) + '%';
   $('storyTitle').textContent = '이야기 ' + n + '. ' + s.title;
   setTerms($('storyText'), s.text);
-  setTerms($('choiceQ'), s.question);
+  $('choiceQ').textContent = s.question;   // 질문-1: 용어 설명 없음
   $('errMsg').textContent = '';
   $('nextBtn').textContent = state.idx === STORIES.length - 1 ? '제출하기' : '다\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0음';
 
@@ -253,7 +252,7 @@ function render() {
     inp.addEventListener('click', function () {
       if (a.choice === i) { inp.checked = false; a.choice = null; save(); }
     });
-    lab.appendChild(inp); lab.appendChild(spanTerms(null, opt));
+    lab.appendChild(inp); lab.appendChild(el('span', null, opt));
     ch.appendChild(lab);
   });
 
@@ -262,7 +261,7 @@ function render() {
     var it = el('div', 'item'); it.id = 'item' + k;
     var q = el('p', 'item-q');
     q.appendChild(el('span', 'item-no', (k + 1) + '.'));
-    q.appendChild(spanTerms(null, txt));
+    q.appendChild(el('span', null, txt));   // 질문-2: 용어 설명 없음
     it.appendChild(q);
     var row = el('div', 'rate');
     SCALE.forEach(function (v) {
@@ -421,7 +420,7 @@ function alignToHeader(sec, duration) {
 function optBox(k, txt) {
   var b = el('button', 'rank-opt'); b.type = 'button'; b.dataset.k = k;
   b.appendChild(el('b', null, (k + 1) + '.'));
-  b.appendChild(spanTerms(null, txt));
+  b.appendChild(el('span', null, txt));   // 질문-3: 용어 설명 없음
   return b;
 }
 
