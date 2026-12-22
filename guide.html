@@ -78,6 +78,7 @@
   .wrap { animation: page-in .55s cubic-bezier(.22,.61,.36,1) .05s backwards; }
   @keyframes page-fade { from { opacity: 0; } to { opacity: 1; } }
   @keyframes page-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .lead { font-size: 0.95rem; font-weight: 600; color: #5b6472; }   /* 첫 안내 문단: 동의 화면 항목 제목과 같은 글씨 */
 </style>
 </head>
 <body>
@@ -89,7 +90,7 @@
 </div>
 <div class="wrap">
   <section class="card">
-    <p data-text="guide.intro"></p>
+    <p class="lead" data-text="guide.intro"></p>
   </section>
 
   <section class="card">

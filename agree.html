@@ -43,11 +43,11 @@
     box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 14px rgba(16, 24, 40, 0.05);
     border-radius: 16px;
     padding: 20px 18px;
-    margin-bottom: 1px;
+    margin-bottom: 16px;
   }
   .card p + p { margin-top: 10px; }
-  .consent-intro { font-size: 0.95rem; color: var(--muted); margin-bottom: 14px; }
-  dl.consent { border-top: 1px solid var(--border); }
+  .lead { font-size: 0.95rem; font-weight: 600; color: #5b6472; }   /* 첫 안내 문단: 항목 제목(dt)과 같은 글씨 */
+  dl.consent div:first-child { padding-top: 0; }
   dl.consent div { padding: 12px 0; border-bottom: 1px solid var(--border); }
   dl.consent dt { display: inline; font-weight: 600; font-size: 0.95rem; }
   dl.consent dt::after { content: ": "; }
@@ -95,7 +95,10 @@
 </div>
 <div class="wrap">
   <section class="card">
-    <p class="consent-intro" data-text="agree.intro"></p>
+    <p class="lead" data-text="agree.intro"></p>
+  </section>
+
+  <section class="card">
     <dl class="consent">
       <div><dt data-text="agree.items.0.title"></dt><dd data-text="agree.items.0.desc"></dd></div>
       <div><dt data-text="agree.items.1.title"></dt><dd data-text="agree.items.1.desc"></dd></div>

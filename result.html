@@ -46,7 +46,7 @@
   .type-card { text-align: center; }
   .type-label { font-size: 1.05rem; font-weight: 600; color: var(--muted); text-align: center; }
   .type-code { font-size: 2.4rem; font-weight: 800; color: var(--primary); letter-spacing: 0.05em; line-height: 1.3; text-align: center; margin-top: 4px !important; }
-  .type-name { font-size: 1.15rem; font-weight: 700; text-align: center; line-height: 1.4; margin: 2px 0 12px !important; }
+  .type-name { font-size: 1.15rem; font-weight: 700; text-align: center; line-height: 1.4; margin: 2px 0 40px !important; }
   .radar { display: block; width: 100%; max-width: 420px; margin: 6px auto 0; overflow: visible; }
   .radar .ring { fill: #f8fbff; stroke: var(--primary-dark); stroke-width: 2; }
   .radar .grid { fill: none; stroke: #dbe5f3; stroke-width: 1; stroke-dasharray: 3 4; }
@@ -60,7 +60,7 @@
   .type-card .tip { text-align: center; }
   .btn-sub { display: block; width: 100%; min-height: 48px; margin-bottom: 16px; border: 2px solid var(--primary); border-radius: 12px; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .btn-sub:active { background: #eef4ff; }
-  .detail-row { padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .detail-row { padding: 22px 0; border-bottom: 1px solid var(--border); }
   .detail-row:last-of-type { border-bottom: 0; }
   .detail-row:first-child { padding-top: 0; }
   .split-ends { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
@@ -78,7 +78,7 @@
   .btn:active { background: var(--primary-dark); }
   #mailBtn { margin-bottom: 12px; }
   .btn[hidden], .btn-sub[hidden] { display: none; }
-  .summary { font-size: 0.95rem; margin-top: 2px; }
+  .summary { white-space: pre-line; font-size: 1.03rem; margin-top: 2px; text-align: justify;}
   .fade { transition: opacity .45s ease, transform .45s ease; }
   .fade.out { opacity: 0; transform: translateY(14px); }
   .modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(17, 24, 39, 0.45); opacity: 0; transition: opacity .2s; }
@@ -115,7 +115,7 @@
   #mailForm.done .mail-done { display: block; }
   .modal-actions .send:disabled { background: #c9d3e1; cursor: default; }
   .row-note { font-size: 0.8rem; color: var(--muted); margin-top: 4px; text-align: center; }
-  .row-desc { font-size: 0.85rem; color: var(--muted); margin-top: 6px; text-align: center; }
+  .row-desc { white-space: pre-line; font-size: 0.93rem; color: var(--muted); margin-top: 20px; text-align: center; }
   .tip { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
   .topbar { position: sticky; top: 0; z-index: 10; background: rgba(247,249,252,0.92); border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   .topbar-inner { max-width: 560px; margin: 0 auto; padding: 10px 16px; }
@@ -310,7 +310,7 @@ function leanText(data, type) {
 // 상구·하화 문장을 유형 설명의 첫 문장 바로 뒤에 넣기
 function withLean(summary, lean) {
   if (!lean) return summary;
-  var k = summary.indexOf('. ');
+  var k = summary.search(/\.\s/);
   return k === -1 ? summary + lean : summary.slice(0, k + 1) + lean + summary.slice(k + 1);
 }
 var PAIR = { 'EA,EX': 'EXA', 'EA,EE': 'EAE', 'EE,EX': 'EXE' };
@@ -654,6 +654,11 @@ function savePdf() {
     det.style.cssText = 'box-shadow:none;border:1px solid #e6eaf1;margin-top:16px;';
     var rows = document.getElementById('detailRows').cloneNode(true); rows.removeAttribute('id');
     rows.querySelectorAll('[data-w]').forEach(function (e) { e.style.transition = 'none'; e.style.width = e.dataset.w + '%'; });
+    rows.querySelectorAll('.detail-row').forEach(function (e) { e.style.padding = '12px 0'; });   // PDF에서는 간격을 예전처럼 좁혀 쪽 수를 줄임
+    rows.querySelectorAll('.split-ends').forEach(function (e) { e.style.marginBottom = '4px'; });
+    rows.querySelectorAll('.row-desc').forEach(function (e) { e.style.marginTop = '6px'; e.style.fontSize = '0.85rem'; });
+    var tn = card.querySelector('.type-name'); if (tn) tn.style.setProperty('margin-bottom', '16px', 'important');
+    rows.querySelector('.detail-row').style.paddingTop = '0';
     det.appendChild(rows); sheet.appendChild(det);
     sheet.querySelectorAll('.term').forEach(function (e) { e.parentNode.replaceChild(document.createTextNode(e.textContent), e); });   // PDF에는 강조점 없이
     document.body.appendChild(sheet);

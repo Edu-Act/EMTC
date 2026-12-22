@@ -53,6 +53,7 @@
   .terms div:first-child { padding-top: 0; }
   .terms div { padding: 12px 0; border-bottom: 1px solid var(--border); }
   .terms div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .lead .kw { color: var(--primary-dark); }   /* 안내 문단 속 용어 */
   .terms dt { font-weight: 700; color: var(--primary-dark); margin-bottom: 2px; }
   .terms dd { font-size: 0.95rem; }
   .topbar { position: sticky; top: 0; z-index: 10; background: rgba(247,249,252,0.92); border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
@@ -65,6 +66,7 @@
   .wrap { animation: page-in .55s cubic-bezier(.22,.61,.36,1) .05s backwards; }
   @keyframes page-fade { from { opacity: 0; } to { opacity: 1; } }
   @keyframes page-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .lead { font-size: 0.95rem; font-weight: 600; color: #5b6472; }   /* 첫 안내 문단: 동의 화면 항목 제목과 같은 글씨 */
 </style>
 </head>
 <body>
@@ -76,7 +78,7 @@
 </div>
 <div class="wrap">
   <section class="card">
-    <p data-text="terms.intro"></p>
+    <p class="lead" data-text="terms.intro"></p>
   </section>
 
   <section class="card">
@@ -95,6 +97,17 @@
   try {
     if (!sessionStorage.getItem('emtc_consent')) location.replace('index.html');
   } catch (e) {}
+
+  // 안내 문단 속 용어(TERMS의 단어)를 아래 목록 제목과 같은 파란색으로 표시
+  (function () {
+    var p = document.querySelector('[data-text="terms.intro"]'), text = p.textContent;
+    var re = new RegExp('(' + TERMS.map(function (t) { return t.term; }).sort(function (a, b) { return b.length - a.length; }).join('|') + ')');
+    p.textContent = '';
+    text.split(re).forEach(function (part, i) {
+      if (i % 2) { var s = document.createElement('span'); s.className = 'kw'; s.textContent = part; p.appendChild(s); }
+      else if (part) p.appendChild(document.createTextNode(part));
+    });
+  })();
 
   var list = document.getElementById('termList');
   TERMS.forEach(function (t) {
