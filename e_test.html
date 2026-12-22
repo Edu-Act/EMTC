@@ -71,11 +71,9 @@
   .rate { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 0 8px; }
   .rate label { position: relative; -webkit-tap-highlight-color: transparent; }
   .rate input { position: absolute; opacity: 0; pointer-events: none; }
-  .rate .box { display: flex; align-items: center; justify-content: center; height: 36px; border: 2px solid var(--border); border-radius: 8px; font-size: 0.9rem; font-weight: 700; color: var(--muted); cursor: pointer; }
+  .rate .box { display: flex; align-items: center; justify-content: center; height: 44px; border: 2px solid var(--border); border-radius: 8px; font-weight: 700; color: var(--muted); cursor: pointer; }
   .rate input:checked + .box { background: var(--primary); border-color: var(--primary); color: #fff; }
-  .rate .lbl { display: none; font-size: 0.68rem; line-height: 1.15; text-align: center; color: #fff; padding: 0 2px; word-break: keep-all; }
-  .rate input:checked + .box .num { display: none; }
-  .rate input:checked + .box .lbl { display: block; }
+  .rate .lbl { display: block; font-size: 0.72rem; line-height: 1.2; text-align: center; padding: 0 2px; word-break: keep-all; }
   .rate input:focus-visible + .box { outline: 2px solid var(--primary-dark); outline-offset: 2px; }
   .rank-row { display: grid; gap: 6px; padding: 8px 0; scroll-margin-top: 80px; }
   .rank-label { font-weight: 600; font-size: 0.9rem; }
@@ -278,7 +276,6 @@ function render() {
         if (a.ratings[k] === v) { inp.checked = false; a.ratings[k] = null; markSkipped(); save(); }
       });
       var box = el('span', 'box');
-      box.appendChild(el('span', 'num', String(v)));
       box.appendChild(el('span', 'lbl', SCALE_LABELS[v]));
       lab.appendChild(inp); lab.appendChild(box);
       row.appendChild(lab);
