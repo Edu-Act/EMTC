@@ -109,6 +109,11 @@
   .modal-box p { font-size: 0.97rem; }
   .modal-close { display: block; width: 100%; margin-top: 16px; min-height: 44px; border: 0; border-radius: 10px; background: #eef4ff; color: var(--primary-dark); font: inherit; font-weight: 700; cursor: pointer; }
   #storyText { line-height: 1.9; }
+  /* 페이지에 들어올 때 내용이 살짝 아래에서 떠오르며 나타남 */
+  .topbar { animation: page-fade .4s ease-out both; }
+  .wrap { animation: page-in .55s cubic-bezier(.22,.61,.36,1) .05s backwards; }
+  @keyframes page-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes page-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
