@@ -111,7 +111,7 @@ var TERMS = [
 
 // ===================== 3. 검사 이야기와 문항 =====================
 // ⚠ 주의: 결과 화면(result.html)의 채점표(KEY)는 이야기 제목(title)과 고려사항(items)의 순서(1~9번)로
-//   각 문항이 EX / EA / EE / 상구 / 하화 / 무의미 중 어디에 속하는지 정해 둡니다.
+//   각 문항이 EM / EX / EE / 상구 / 하화 / 무의미 중 어디에 속하는지 정해 둡니다.
 //   - 문장을 다듬는 것은 괜찮지만, 문항의 순서를 바꾸거나 제목을 바꾸면 result.html의 KEY도 함께 고쳐야 합니다.
 //   - 이야기를 더하거나 빼면 result.html(KEY, DETAIL), 아래 RESULT_TEXT의 rows, dev_result.html도 함께 고쳐야 합니다.
 //   - 이야기 순서(배열 순서)는 바꿔도 채점에는 영향이 없습니다(제목으로 찾기 때문).
@@ -282,19 +282,19 @@ var RESULT_TEXT = {
  
   // 유형별 영문 이름(name)과 짧은 설명(summary)
   types: {
-    EX:  { name: "Extrinsic-Oriented Educational Activities",
+    EM:  { name: "Education for the Mundane Realm",
            summary: "교육활동에 뒤따르는 입시, 승진, 수입, 타인의 인정 등의 보상을 중요시하는 경향이 있습니다. 교육활동은 사회적 재화를 얻는 수단일 뿐만 아니라, 한 분야에서의 탁월성을 키워 주고, 그 활동 자체로 인해 우리의 일상이 보람차고 즐거워질 수도 있습니다. 교육활동에 뒤따르는 사회적·경제적 보상을 얻으면서도 관심 분야에서 탁월성을 얻고, 동시에 일상이 보람있고 즐거워진다면 더 좋지 않을까요?" },
-    EA:  { name: "Arete-Oriented Educational Activities",
+    EX:  { name: "Education for the X Realm",
            summary: "교육활동의 결과로 한 분야에서 탁월한 경지에 이르는 것을 중요시하는 경향이 있습니다. 교육활동은 품위의 개선뿐만 아니라, 우리가 일상을 보람있고 즐겁게 살아가도록 해줄 수도 있습니다. 교육활동을 통해 관심 분야에서 탁월성을 얻고 교육을 통해 일상이 보람있고 즐거워진다면 더 좋지 않을까요?" },
-    EE:  { name: "Intrinsic-Oriented Educational Activities",
+    EE:  { name: "Education for Education Itself",
            summary: "누군가를 제자 삼아 하화활동을 수행하거나 스스로 누군가의 제자가 되어 상구활동을 수행하는 일 그 자체의 보람과 즐거움을 중요시하는 경향이 있습니다. 교육은 그것의 가치를 인정할 줄 아는 이에게 더 많은 기회를 제공합니다. 지금처럼 교육활동 고유의 보람과 즐거움을 향유할 수 있다면 더 많은 교육활동의 기회가 찾아올 것입니다. 다른 이들과도 이러한 교육의 보람과 즐거움을 함께 나누어보면 어떨까요?" },
-    EXA: { name: "Extrinsic–Arete Balanced Educational Activities",
+    "EM-EX": { name: "Balanced Education for the Mundane and X Realms",
            summary: "한 분야에서 탁월한 수준에 이르는 것과 보상으로서의 사회적 재화를 얻기 위한 목적의 교육활동을 선호하는 경향이 있습니다. 교육활동은 이외에도 그것 자체로 우리에게 보람있고 즐거운 삶을 영위할 수 있게 해줄 수 있습니다. 이 모두를 함께 추구하고 얻게 된다면 일석삼조가 아닐까요?" },
-    EAE: { name: "Arete–Intrinsic Balanced Educational Activities",
+    "EX-EE": { name: "Balanced Education for the X Realm and Education Itself",
            summary: "교육활동의 결과로 특정 분야에서의 탁월성을 얻는 것과 활동 그 자체의 보람과 즐거움을 함께 중요시하는 경향이 있습니다. 이는 교육활동이 지닌 두 가지 가치를 고르게 추구하는 것으로, 교육활동만이 제공할 수 있는 가치와 교육활동에 뒤따르는 여타 분야의 품위 향상이라는 가치를 균형있게 향유하는 것이라 할 수 있습니다. 앞으로 더 많은 교육활동을 수행함으로써 교육활동이 삶의 활력소가 될 수 있겠죠?" },
-    EXE: { name: "Extrinsic–Intrinsic Balanced Educational Activities",
+    "EM-EE": { name: "Balanced Education for the Mundane Realm and Education Itself",
            summary: "교육활동의 결과로 사회적·경제적 보상을 얻는 것과 활동 그 자체의 보람과 즐거움을 함께 중요시하는 경향이 있습니다. 이는 교육활동이 지닌 두 가지 가치를 고르게 추구하는 것으로, 교육활동만이 제공할 수 있는 가치와 교육활동에 뒤따르는 사회적·경제적 보상이라는 가치를 균형있게 향유하는 것이라 할 수 있습니다. 이외에도 교육활동은 다양한 분야에서 더 나은 품위에 이를 수 있게 해줄 수 있기에 이를 함께 고려한다면 일석삼조가 될 수 있지 않을까요?" },
-    EB:  { name: "Extrinsic–Arete–Intrinsic Balanced Educational Activities",
+    "EM-EX-EE":  { name: "Balanced Education for the Mundane Realm, the X Realm, and Education Itself",
            summary: "교육활동을 통한 특정 분야에서의 탁월성 계발과 사회적·경제적 보상, 그리고 이와 더불어 교육활동 고유의 보람과 즐거움을 균형있게 추구하는 경향을 보입니다. 이 모든 것이 우리의 삶에서 중요한 부분이기에 이러한 균형을 유지하며 살아가는 삶은 그 자체로 풍요로울 수 있습니다. 더 많은 교육활동 기회를 통해 이러한 균형감을 유지하시길 바랍니다." }
   },
  
@@ -306,22 +306,22 @@ var RESULT_TEXT = {
   //   left / right: 막대 위 왼쪽·오른쪽에 보이는 이름
   //   situation: 막대 아래 설명의 첫머리
   rows: [
-    { left: "EX", right: "EA",       situation: "상구활동을 할 때" },   // 이야기 2, 5
-    { left: "EX", right: "EE(상구)", situation: "상구활동을 할 때" },   // 이야기 1
-    { left: "EX", right: "EE(하화)", situation: "하화활동을 할 때" },   // 이야기 4
-    { left: "EA", right: "EE(상구)", situation: "상구활동을 할 때" },   // 이야기 3
-    { left: "EA", right: "EE(하화)", situation: "하화활동을 할 때" },   // 이야기 6
+    { left: "EM", right: "EX",       situation: "상구활동을 할 때" },   // 이야기 2, 5
+    { left: "EM", right: "EE(상구)", situation: "상구활동을 할 때" },   // 이야기 1
+    { left: "EM", right: "EE(하화)", situation: "하화활동을 할 때" },   // 이야기 4
+    { left: "EX", right: "EE(상구)", situation: "상구활동을 할 때" },   // 이야기 3
+    { left: "EX", right: "EE(하화)", situation: "하화활동을 할 때" },   // 이야기 6
     { left: "EE(상구)", right: "EE(하화)", situation: "" }   // 이야기 7 (막대 아래에 참고 문구를 넣으려면 note: "..." 를 추가)
   ],
 
   // 막대 안에 보이는 이름 (막대가 넓으면 "이름(60%)"으로 표시)
-  barNames: { EX: "EX", EA: "EA", EE: "EE", SG: "상구", HH: "하화" },
+  barNames: { EM: "EM", EX: "EX", EE: "EE", SG: "상구", HH: "하화" },
  
   // 막대 아래 설명에 들어가는 각 양태의 표현
   // (아래 문장 틀이 "~과", "~을"을 붙이므로, 받침으로 끝나는 말로 써 주세요)
   aims: {
-    EX: "교육을 통한 사회적·경제적 보상",
-    EA: "가장 높은 품위에 이르는 것",
+    EM: "교육을 통한 사회적·경제적 보상",
+    EX: "가장 높은 품위에 이르는 것",
     EE: "교육활동 그 자체에서 얻는 즐거움",
     SG: "상구활동의 가치로움",
     HH: "하화활동의 가치로움"
@@ -340,10 +340,10 @@ var RESULT_TEXT = {
   noAnswerBar: "해당 응답 없음",
 
   // 상구·하화 비중 문장(이야기 7, 점수 체계와 무관한 해설용): 아래 유형(leanTypes)일 때 유형 설명(summary)의 첫 문장 바로 뒤에 들어갑니다.
-  //   EE, EAE, EXE, EB는 내재교육(EE)이 포함된 유형입니다.
+  //   EE, EX-EE, EM-EE, EM-EX-EE는 내재교육(EE)이 포함된 유형입니다.
   //   이야기 7에서 상구 쪽 비율이 similarMax % 이하(하화 쪽도 마찬가지)이면 similar,
   //   그보다 상구가 크면 sanggu, 하화가 크면 hahwa를 씁니다. 빈 문자열("")이면 붙이지 않습니다.
-  leanTypes: ["EE", "EAE", "EXE", "EB"],
+  leanTypes: ["EE", "EX-EE", "EM-EE", "EM-EX-EE"],
   leanSentence: {
     sanggu:  "특히, 그 즐거움 가운데서도, 하화활동을 수행하는 누군가와 만나 스스로가 제자되어 수행하는 상구활동에 더 큰 지향점을 둡니다.",
     hahwa:   "특히 ,그 즐거움 가운데서도, 자신보다 낮은 품위의 누군가와 만나 그를 제자삼아 수행하는 하화활동에 더 큰 지향점을 둡니다.",

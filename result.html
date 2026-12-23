@@ -45,7 +45,7 @@
   footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
   .type-card { text-align: center; }
   .type-label { font-size: 1.05rem; font-weight: 600; color: var(--muted); text-align: center; }
-  .type-code { font-size: 2.4rem; font-weight: 800; color: var(--primary); letter-spacing: 0.05em; line-height: 1.3; text-align: center; margin-top: 4px !important; }
+  .type-code { white-space: nowrap; font-size: 2.4rem; font-weight: 800; color: var(--primary); letter-spacing: 0.05em; line-height: 1.3; text-align: center; margin-top: 4px !important; }
   .type-name { font-size: 1.15rem; font-weight: 700; text-align: center; line-height: 1.4; margin: 2px 0 40px !important; }
   .radar { display: block; width: 100%; max-width: 420px; margin: 6px auto 0; overflow: visible; }
   .radar .ring { fill: #f8fbff; stroke: var(--primary-dark); stroke-width: 2; }
@@ -68,8 +68,8 @@
   .split .seg { width: 0; position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 600; color: #1f2937; white-space: nowrap; overflow: hidden; transition: width .6s cubic-bezier(.22,.61,.36,1); }
   .split .seg.l { left: 0; }
   .split .seg.r { right: 0; }
-  .split .EX { background: #70ad47; color: #fff; }
-  .split .EA { background: #f4b183; }
+  .split .EM { background: #70ad47; color: #fff; }
+  .split .EX { background: #f4b183; }
   .split .EE { background: #bdd7ee; }
   .split .SG { background: #9dc3e6; }
   .split .HH { background: #d9c8ee; }
@@ -260,12 +260,12 @@ document.getElementById('termModal').addEventListener('click', function (e) { if
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !document.getElementById('termModal').hidden) closeTerm(); });
 
 var KEY = {
-  '서연 씨의 목공':       { EX: [3, 6, 8], EE: [1, 5, 7], M: [2, 4, 9] },
-  '트레이너 정 씨':       { EX: [2, 5, 9], EE: [1, 3, 7], M: [4, 6, 8] },
-  '은정 씨의 자격증':     { EX: [2, 7, 9], EA: [1, 3, 5], M: [4, 6, 8] },
-  '요리사 지훈 씨의 선택': { EX: [1, 3, 5], EA: [2, 6, 8], M: [4, 7, 9] },
-  '민준 씨의 클라이밍':   { EA: [1, 5, 8], EE: [2, 4, 6], M: [3, 7, 9] },
-  '도예가의 제자':        { EA: [1, 6, 9], EE: [2, 4, 8], M: [3, 5, 7] },
+  '서연 씨의 목공':       { EM: [3, 6, 8], EE: [1, 5, 7], M: [2, 4, 9] },
+  '트레이너 정 씨':       { EM: [2, 5, 9], EE: [1, 3, 7], M: [4, 6, 8] },
+  '은정 씨의 자격증':     { EM: [2, 7, 9], EX: [1, 3, 5], M: [4, 6, 8] },
+  '요리사 지훈 씨의 선택': { EM: [1, 3, 5], EX: [2, 6, 8], M: [4, 7, 9] },
+  '민준 씨의 클라이밍':   { EX: [1, 5, 8], EE: [2, 4, 6], M: [3, 7, 9] },
+  '도예가의 제자':        { EX: [1, 6, 9], EE: [2, 4, 8], M: [3, 5, 7] },
   // 이야기 7: 상구활동(SG)과 하화활동(HH) 사이의 딜레마. 점수 체계(지수·유형·판정 불가 기준)에서는 빼고, 상세 결과의 참고 막대에만 씁니다.
   '현우 씨의 토요일':     { SG: [2, 4, 8], HH: [1, 5, 9], M: [3, 6, 7] }
 };
@@ -278,11 +278,11 @@ var MISMATCH_GAP = 2;
 var FLAT_LIMIT = 2;
 
 var DETAIL = [
-  { modes: ['EX', 'EA'], titles: ['은정 씨의 자격증', '요리사 지훈 씨의 선택'] },
-  { modes: ['EX', 'EE'], titles: ['서연 씨의 목공'] },
-  { modes: ['EX', 'EE'], titles: ['트레이너 정 씨'] },
-  { modes: ['EA', 'EE'], titles: ['민준 씨의 클라이밍'] },
-  { modes: ['EA', 'EE'], titles: ['도예가의 제자'] },
+  { modes: ['EM', 'EX'], titles: ['은정 씨의 자격증', '요리사 지훈 씨의 선택'] },
+  { modes: ['EM', 'EE'], titles: ['서연 씨의 목공'] },
+  { modes: ['EM', 'EE'], titles: ['트레이너 정 씨'] },
+  { modes: ['EX', 'EE'], titles: ['민준 씨의 클라이밍'] },
+  { modes: ['EX', 'EE'], titles: ['도예가의 제자'] },
   { modes: ['SG', 'HH'], titles: ['현우 씨의 토요일'] }
 ];
 function rowDesc(i, d, pc, total) {
@@ -313,7 +313,7 @@ function withLean(summary, lean) {
   var k = summary.search(/\.\s/);
   return k === -1 ? summary + lean : summary.slice(0, k + 1) + lean + summary.slice(k + 1);
 }
-var PAIR = { 'EA,EX': 'EXA', 'EA,EE': 'EAE', 'EE,EX': 'EXE' };
+var PAIR = { 'EM,EX': 'EM-EX', 'EE,EX': 'EX-EE', 'EE,EM': 'EM-EE' };
 
 function modeOf(key, itemNo) {
   for (var m in key) if (key[m].indexOf(itemNo) !== -1) return m;
@@ -321,7 +321,7 @@ function modeOf(key, itemNo) {
 }
 
 function score(data) {
-  var raw = { EX: 0, EA: 0, EE: 0, M: 0 }, mismatch = 0, flat = 0;
+  var raw = { EM: 0, EX: 0, EE: 0, M: 0 }, mismatch = 0, flat = 0;
   data.stories.forEach(function (s) {
     var key = KEY[s.title];
     if (key.SG) return;   // 이야기 7은 점수 체계에서 제외
@@ -337,13 +337,13 @@ function score(data) {
   });
 
   var valid = raw.M < M_LIMIT && mismatch < MISMATCH_LIMIT && flat < FLAT_LIMIT;
-  var sum = raw.EX + raw.EA + raw.EE;
+  var sum = raw.EM + raw.EX + raw.EE;
   var idx = {};
-  ['EX', 'EA', 'EE'].forEach(function (m) { idx[m] = sum ? raw[m] / sum * 100 : 0; });
+  ['EM', 'EX', 'EE'].forEach(function (m) { idx[m] = sum ? raw[m] / sum * 100 : 0; });
 
-  var order = ['EX', 'EA', 'EE'].sort(function (a, b) { return idx[b] - idx[a]; });
+  var order = ['EM', 'EX', 'EE'].sort(function (a, b) { return idx[b] - idx[a]; });
   var type;
-  if (idx[order[0]] - idx[order[2]] < DELTA) type = 'EB';
+  if (idx[order[0]] - idx[order[2]] < DELTA) type = 'EM-EX-EE';
   else if (idx[order[0]] - idx[order[1]] >= DELTA) type = order[0];
   else type = PAIR[[order[0], order[1]].sort().join(',')];
 
@@ -363,7 +363,7 @@ var RADAR_MAX = 75;
 
 function drawRadar(idx, unknown) {
   var svg = document.getElementById('radar'), cx = 170, cy = 175, R = 135;
-  var axes = [['EE', -90], ['EA', 30], ['EX', 150]];
+  var axes = [['EE', -90], ['EX', 30], ['EM', 150]];
   [0.25, 0.5, 0.75].forEach(function (f) { svgEl('circle', { cx: cx, cy: cy, r: R * f, 'class': 'grid' }, svg); });
   svgEl('circle', { cx: cx, cy: cy, r: R, 'class': 'ring' }, svg);
   var pts = axes.map(function (a) {
@@ -702,7 +702,7 @@ document.getElementById('mailPdf').addEventListener('click', savePdf);
 // 메일로 보낼 결과: 화면에 보이는 문구를 그대로 모읍니다.
 function mailPayload(email) {
   var res = data.scoring, idx = {}, sanggu = null;
-  ['EX', 'EA', 'EE'].forEach(function (m) { idx[m] = Math.round(res.index[m]); });
+  ['EM', 'EX', 'EE'].forEach(function (m) { idx[m] = Math.round(res.index[m]); });
   var rows = [].map.call(document.querySelectorAll('#detailRows .detail-row'), function (row) {
     var ends = row.querySelectorAll('.split-ends span'), l = row.querySelector('.seg.l'), r = row.querySelector('.seg.r');
     var lm = l ? l.className.split(' ').pop() : '', rm = r ? r.className.split(' ').pop() : '';
@@ -758,7 +758,7 @@ function savePayload(data, res) {
   return {
     responseId: data.responseId, submittedAt: data.submittedAt, consentAt: consent && consent.at || '',
     valid: res.valid, type: res.valid ? res.type : '',
-    index: { EX: r1(res.index.EX), EA: r1(res.index.EA), EE: r1(res.index.EE) },
+    index: { EM: r1(res.index.EM), EX: r1(res.index.EX), EE: r1(res.index.EE) },
     raw: res.raw, sanggu: sangguPct(data), checks: res.checks,
     stories: data.stories.map(function (s) { return { story: s.story, title: s.title, choice: s.choice, ratings: s.ratings, ranks: s.ranks }; })
   };
