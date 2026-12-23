@@ -125,8 +125,28 @@
   var agree = document.getElementById('agree');
   var startBtn = document.getElementById('startBtn');
 
+  // 브라우저 설정과 관계없이 천천히 가속·감속하며 스크롤
+  function smoothScrollBy(dist, dur) {
+    var start = window.pageYOffset, t0 = null;
+    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / dur);
+      window.scrollTo(0, start + dist * ease(k));
+      if (k < 1) requestAnimationFrame(step);
+    }
+    setTimeout(function () { requestAnimationFrame(step); }, 150);
+  }
+
   agree.addEventListener('change', function () {
     startBtn.disabled = !agree.checked;
+    if (agree.checked) {
+      // 다음 버튼이 화면에 다 보이지 않을 때만 부드럽게 스크롤
+      var r = startBtn.getBoundingClientRect();
+      if (r.bottom > window.innerHeight - 16) {
+        smoothScrollBy(r.bottom - window.innerHeight + 32, 700);
+      }
+    }
   });
 
   startBtn.addEventListener('click', function () {
