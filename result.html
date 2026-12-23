@@ -760,7 +760,7 @@ function savePayload(data, res) {
     valid: res.valid, type: res.valid ? res.type : '',
     index: { EM: r1(res.index.EM), EX: r1(res.index.EX), EE: r1(res.index.EE) },
     raw: res.raw, sanggu: sangguPct(data), checks: res.checks,
-    stories: data.stories.map(function (s) { return { story: s.story, title: s.title, choice: s.choice, ratings: s.ratings, ranks: s.ranks }; })
+    stories: data.stories.map(function (s) { return { story: s.story, title: s.title, choice: s.choice, ratings: s.ratings, ranks: s.ranks, order: s.order }; })
   };
 }
 

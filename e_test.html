@@ -170,6 +170,26 @@ try { if (!sessionStorage.getItem('emtc_consent')) location.replace('index.html'
 var state = { idx: 0, answers: STORIES.map(function (s) {
   return { choice: null, ratings: new Array(s.items.length).fill(null), ranks: [null, null, null, null] };
 }) };
+// 고려사항 9개의 보이는 순서: 응답자마다 무작위로 섞고, 질문-2와 질문-3에 같은 순서로 씁니다.
+// 같은 창에서 다시 들어와도 순서가 바뀌지 않도록 sessionStorage 에 둡니다. 저장·채점은 원래 문항 번호로 합니다.
+var ORDER = (function () {
+  var saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem('emtc_order') || 'null'); } catch (e) {}
+  var ok = saved && saved.length === STORIES.length && saved.every(function (o, i) {
+    return o.length === STORIES[i].items.length && o.slice().sort(function (x, y) { return x - y; }).every(function (v, j) { return v === j; });
+  });
+  if (ok) return saved;
+  var order = STORIES.map(function (s) {
+    var o = s.items.map(function (_, k) { return k; });
+    for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = o[i]; o[i] = o[j]; o[j] = t; }
+    return o;
+  });
+  try { sessionStorage.setItem('emtc_order', JSON.stringify(order)); } catch (e) {}
+  return order;
+})();
+// 보이는 번호(1~9)는 화면 위치 순서. k 는 원래 문항 번호(0부터).
+function shownNo(k) { return ORDER[state.idx].indexOf(k) + 1; }
+
 try {
   sessionStorage.removeItem('emtc_progress');
   localStorage.removeItem('emtc_result');
@@ -260,10 +280,11 @@ function render() {
   });
 
   var box = $('items'); box.innerHTML = '';
-  s.items.forEach(function (txt, k) {
+  ORDER[state.idx].forEach(function (k) {
+    var txt = s.items[k];
     var it = el('div', 'item'); it.id = 'item' + k;
     var q = el('p', 'item-q');
-    q.appendChild(el('span', 'item-no', (k + 1) + '.'));
+    q.appendChild(el('span', 'item-no', shownNo(k) + '.'));
     q.appendChild(el('span', null, txt));   // 질문-2: 용어 설명 없음
     it.appendChild(q);
     var row = el('div', 'rate');
@@ -290,7 +311,7 @@ function render() {
 }
 
 // 질문-3: 고른 항목이 위로 다 올라간 뒤 다음 순위 줄이 나타나기까지 쉬는 시간 (1000 = 1초)
-var NEXT_ROW_DELAY = 90;
+var NEXT_ROW_DELAY = 200;
 
 function renderRanks() {
   var s = STORIES[state.idx], a = state.answers[state.idx];
@@ -309,7 +330,8 @@ function renderRanks() {
       btn.addEventListener('click', function () { unpick(r, k, btn); });
       list.appendChild(btn);
     } else {
-      s.items.forEach(function (txt, k) {
+      ORDER[state.idx].forEach(function (k) {
+        var txt = s.items[k];
         if (a.ranks.indexOf(k) !== -1) return;
         var b = optBox(k, txt);
         b.addEventListener('click', function () {
@@ -485,7 +507,7 @@ function alignToHeader(sec, duration) {
 
 function optBox(k, txt) {
   var b = el('button', 'rank-opt'); b.type = 'button'; b.dataset.k = k;
-  b.appendChild(el('b', null, (k + 1) + '.'));
+  b.appendChild(el('b', null, shownNo(k) + '.'));
   b.appendChild(el('span', null, txt));   // 질문-3: 용어 설명 없음
   return b;
 }
@@ -516,9 +538,9 @@ function updateNext() {
 }
 
 function markSkipped() {
-  var r = state.answers[state.idx].ratings, last = -1;
-  r.forEach(function (v, k) { if (v !== null) last = k; });
-  r.forEach(function (v, k) { $('item' + k).classList.toggle('missing', v === null && k < last); });
+  var r = state.answers[state.idx].ratings, ord = ORDER[state.idx], last = -1;
+  ord.forEach(function (k, pos) { if (r[k] !== null) last = pos; });
+  ord.forEach(function (k, pos) { $('item' + k).classList.toggle('missing', r[k] === null && pos < last); });
 }
 
 function clearMark(id) { $(id).classList.remove('missing'); }
@@ -528,7 +550,7 @@ function validate() {
   document.querySelectorAll('.missing').forEach(function (e) { e.classList.remove('missing'); });
   function mark(id, m) { $(id).classList.add('missing'); if (!first) { first = $(id); msg = m; } }
   if (a.choice === null) mark('secChoice', PAGE_TEXT.test.errChoice);
-  a.ratings.forEach(function (v, k) { if (v === null) mark('item' + k, PAGE_TEXT.test.errRate); });
+  ORDER[state.idx].forEach(function (k) { if (a.ratings[k] === null) mark('item' + k, PAGE_TEXT.test.errRate); });
   a.ranks.forEach(function (v, r) { if (v === null) mark('rank' + r, PAGE_TEXT.test.errRank); });
   if (first) {
     $('errMsg').textContent = msg;
@@ -548,11 +570,12 @@ function finish() {
         title: s.title,
         choice: a.choice + 1,
         ratings: a.ratings,
-        ranks: a.ranks.map(function (k) { return k + 1; })
+        ranks: a.ranks.map(function (k) { return k + 1; }),
+        order: ORDER[i].map(function (k) { return k + 1; })   // 화면에 보여 준 고려사항 순서(원래 번호)
       };
     })
   };
-  try { localStorage.setItem('emtc_result', JSON.stringify(result)); } catch (e) {}
+  try { localStorage.setItem('emtc_result', JSON.stringify(result)); sessionStorage.removeItem('emtc_order'); } catch (e) {}
   location.href = 'result.html';
 }
 

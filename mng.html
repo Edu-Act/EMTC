@@ -320,9 +320,18 @@ function load(usePre) {
 
 function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function pad(n) { return (n < 10 ? '0' : '') + n; }
+// 일시는 contents.js 의 mng.timeZone 시간대로 보여 주고, 오른쪽에 시간대 약어를 괄호로 붙입니다. 예: 2026. 12. 23. 05:00:00 (UTC)
+var TZ_ABBR = { 'Asia/Seoul': 'KST', 'Etc/GMT': 'UTC', 'Etc/UTC': 'UTC', 'UTC': 'UTC' };
 function fmtTime(s) {
   var d = new Date(s); if (isNaN(d)) return s;
-  return d.getFullYear() + '. ' + pad(d.getMonth() + 1) + '. ' + pad(d.getDate()) + '. ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  var tz = T.timeZone || undefined, p = {};
+  try {
+    new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', timeZoneName: 'short' })
+      .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+  } catch (e) { return d.toLocaleString(); }
+  var abbr = (tz && TZ_ABBR[tz]) || p.timeZoneName || '';
+  return p.year + '. ' + p.month + '. ' + p.day + '. ' + p.hour + ':' + p.minute + ':' + p.second + (abbr ? ' (' + abbr + ')' : '');
 }
 
 function card(row) {
