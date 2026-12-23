@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b82f6">
+<meta name="robots" content="noindex, nofollow">
+<title>EMTC(Educational Mode Tendency Checker)</title>
+<link rel="stylesheet" href="fonts/pretendardvariable-dynamic-subset.css">
+<style>
+  :root {
+    --primary: #3b82f6;
+    --primary-dark: #2563eb;
+    --bg: #f7f9fc;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e6eaf1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    letter-spacing: -0.01em; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.7;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 20px 16px 32px; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; animation: page-in .55s cubic-bezier(.22,.61,.36,1) .05s backwards; }
+  @keyframes page-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  header { text-align: center; padding: 0 8px 24px; }
+  header h1 { font-size: 1.4rem; line-height: 1.4; color: var(--primary); }
+  .card { background: var(--card); box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 14px rgba(16,24,40,.05); border-radius: 16px; padding: 22px 18px; }
+  label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
+  input { display: block; width: 100%; min-height: 48px; padding: 10px 12px; font: inherit; border: 2px solid var(--border); border-radius: 10px; background: #fff; color: var(--text); }
+  input:focus { outline: none; border-color: var(--primary); }
+  .field + .field { margin-top: 16px; }
+  .btn { display: block; width: 100%; min-height: 52px; margin-top: 22px; border: 0; border-radius: 12px; font-size: 1.05rem; font-weight: 700; font-family: inherit; background: var(--primary); color: #fff; cursor: pointer; }
+  .btn:disabled { background: #c9d3e1; cursor: default; }
+  .btn:not(:disabled):active { background: var(--primary-dark); }
+  .msg { min-height: 1.6em; margin-top: 12px; font-size: 0.9rem; color: #e5484d; text-align: center; }
+  .msg.info { color: var(--muted); }
+  .msg:empty { display: none; }
+  .steps { list-style: none; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.9rem; }
+  .steps li { display: flex; align-items: flex-start; gap: 10px; padding: 4px 0; color: var(--muted); transition: color .2s; }
+  .steps .ic { flex: none; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; border: 2px solid #d5dbe5; position: relative; }
+  .steps .tx { flex: none; }
+  .steps .dt { flex: 1; text-align: right; font-size: 0.85rem; }
+  .steps li.run { color: var(--text); font-weight: 600; }
+  .steps li.run .ic { border-color: #cfe0fb; border-top-color: var(--primary); animation: spin .8s linear infinite; }
+  .steps li.done { color: var(--text); }
+  .steps li.done .ic { border-color: var(--primary); background: var(--primary); }
+  .steps li.done .ic::after { content: ''; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .steps li.done .dt { color: var(--muted); }
+  .steps li.fail { color: #e5484d; font-weight: 600; flex-wrap: wrap; }
+  .steps li.fail .ic { border-color: #e5484d; background: #e5484d; }
+  .steps li.fail .ic::before, .steps li.fail .ic::after { content: ''; position: absolute; left: 6px; top: 2px; width: 2px; height: 10px; background: #fff; transform: rotate(45deg); }
+  .steps li.fail .ic::after { transform: rotate(-45deg); }
+  .steps li.fail .dt { flex-basis: 100%; text-align: left; padding-left: 28px; font-weight: 500; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1 id="title"></h1></header>
+  <form class="card" id="form" novalidate>
+    <div class="field">
+      <label for="email" id="emailLabel"></label>
+      <input type="email" id="email" autocomplete="username" inputmode="email" required>
+    </div>
+    <div class="field">
+      <label for="pw" id="pwLabel"></label>
+      <input type="password" id="pw" autocomplete="current-password" required>
+    </div>
+    <button type="submit" class="btn" id="loginBtn"></button>
+    <p class="msg" id="msg" role="alert"></p>
+    <ol class="steps" id="steps" aria-live="polite" hidden></ol>
+  </form>
+  <footer id="footer"></footer>
+</div>
+
+<script>
+// ===================== 이 화면의 문구와 설정 (이 파일에서만 관리) =====================
+var T = {
+  // 관리자용 Apps Script(Mng.gs) 웹 앱 주소. contents.js 의 mng.endpoint(결과 관리 화면용)와 같은 주소여야 합니다.
+  endpoint: "https://script.google.com/macros/s/AKfycbyD_DQnvlg5q2nggjqqPtq7H7IAQrqXxtCkY81rpDkseHYSy1K40UL5miWNW_hTuCUn/exec",
+  title: "관리자 로그인",
+  email: "이메일",
+  password: "비밀번호",
+  login: "로그인",
+  // 로그인 진행 단계 (버튼 아래에 차례로 표시)
+  stepAuth: "계정 확인",
+  stepData: "관리 화면 자료 불러오기",
+  stepGo: "관리 화면으로 이동",
+  dataDone: "{n}건",
+  errEmpty: "이메일과 비밀번호를 입력해 주세요.",
+  errLogin: "이메일 또는 비밀번호가 맞지 않습니다.",
+  errLocked: "로그인을 여러 번 실패하여 잠시 막혔습니다. 15분 뒤에 다시 시도해 주세요.",
+  errNet: "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+  errNotReady: "관리자 기능이 아직 연결되지 않았습니다. (이 파일의 endpoint)",
+  errServer: "관리자용 Apps Script에서 오류가 났습니다.",
+  errNotJson: "관리자용 Apps Script가 다른 화면을 보냈습니다. 편집기에서 checkSetup을 실행해 권한을 허용한 뒤 새 버전으로 배포해 주세요.",
+  errNoId: "결과 시트 ID가 비어 있습니다. Mng.gs의 RESULT_SHEET_ID를 채워 주세요.",
+  errOpen: "결과 시트(sheet_result)를 열지 못했습니다.",
+  errNoTab: "결과 시트에서 'result' 탭을 찾지 못했습니다.",
+  footer: "© EMTC(Educational Mode Tendencies Checker)"
+};
+document.getElementById('title').textContent = T.title;
+document.getElementById('emailLabel').textContent = T.email;
+document.getElementById('pwLabel').textContent = T.password;
+document.getElementById('loginBtn').textContent = T.login;
+document.getElementById('footer').textContent = T.footer;
+// 이미 로그인한 상태면 바로 관리 화면으로
+try {
+  var cur = JSON.parse(sessionStorage.getItem('emtc_mng') || 'null');
+  if (cur && cur.token && cur.until > Date.now()) location.replace('mng.html');
+} catch (e) {}
+
+// ---- 로그인 진행 단계를 버튼 아래에 차례로 보여 줌 ----
+var STEPS = ['stepAuth', 'stepData', 'stepGo'];
+function stepsReset() {
+  var box = document.getElementById('steps'); box.innerHTML = ''; box.hidden = false;
+  STEPS.forEach(function (k) {
+    var li = document.createElement('li'); li.id = k; li.className = 'wait';
+    var ic = document.createElement('span'); ic.className = 'ic'; li.appendChild(ic);
+    var tx = document.createElement('span'); tx.className = 'tx'; tx.textContent = T[k]; li.appendChild(tx);
+    var dt = document.createElement('span'); dt.className = 'dt'; li.appendChild(dt);
+    box.appendChild(li);
+  });
+}
+function step(k, state, detail) {
+  var li = document.getElementById(k); li.className = state;
+  li.querySelector('.dt').textContent = detail || '';
+}
+function post(body) {
+  return fetch(T.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+    .then(function (r) { return r.text(); })
+    .then(function (t) { try { return JSON.parse(t); } catch (e) { var er = new Error('notjson'); throw er; } });
+}
+function fail(k, text) {
+  step(k, 'fail', text);
+  var btn = document.getElementById('loginBtn'); btn.disabled = false;
+  document.getElementById('pw').value = '';
+}
+
+document.getElementById('form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var email = document.getElementById('email').value.trim(), pw = document.getElementById('pw').value;
+  var msg = document.getElementById('msg'), btn = document.getElementById('loginBtn');
+  msg.textContent = '';
+  if (!email || !pw) { msg.textContent = T.errEmpty; return; }
+  if (!T.endpoint) { msg.textContent = T.errNotReady; return; }
+  btn.disabled = true; stepsReset();
+
+  // 1단계: 계정 확인
+  step('stepAuth', 'run');
+  post({ action: 'login', email: email, password: pw }).then(function (j) {
+    if (!j || !j.ok) {
+      var c = j && j.error;
+      return fail('stepAuth', c === 'login' ? T.errLogin : c === 'locked' ? T.errLocked : T.errServer + (j && j.detail ? ' (' + j.detail + ')' : ''));
+    }
+    sessionStorage.setItem('emtc_mng', JSON.stringify({ token: j.token, email: j.email, until: Date.now() + (j.hours || 6) * 3600 * 1000 }));
+    step('stepAuth', 'done');
+
+    // 2단계: 관리 화면 자료(통계·개별 결과) 불러오기
+    step('stepData', 'run');
+    return post({ action: 'list', token: j.token }).then(function (d) {
+      if (!d || !d.ok) {
+        var m = { noid: T.errNoId, open: T.errOpen, notab: T.errNoTab }[d && d.error] || T.errServer;
+        return fail('stepData', m + (d && d.detail ? ' (' + d.detail + ')' : ''));
+      }
+      try { sessionStorage.setItem('emtc_mng_data', JSON.stringify({ at: Date.now(), data: d })); } catch (x) {}
+      step('stepData', 'done', T.dataDone.replace('{n}', d.total).replace('{m}', d.rows.length));
+
+      // 3단계: 관리 화면으로 이동
+      step('stepGo', 'run');
+      setTimeout(function () { location.replace('mng.html'); }, 600);
+    });
+  }).catch(function (err) {
+    var cur = STEPS.filter(function (k) { return document.getElementById(k).className === 'run'; })[0] || 'stepAuth';
+    fail(cur, err && err.message === 'notjson' ? T.errNotJson : T.errNet);
+  });
+});
+</script>
+</body>
+</html>

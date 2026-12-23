@@ -89,6 +89,67 @@ var PAGE_TEXT = {
     errChoice: "질문-1: 행동을 하나 골라 주십시오.",
     errRate: "질문-2: 모든 고려사항의 중요도를 표시해 주십시오.",
     errRank: "질문-3: 네 개의 순위를 모두 골라 주십시오."
+  },
+
+  // 관리자 결과 관리 화면(mng.html). 로그인 화면(mng_login.html)의 문구와 주소는 그 파일 안에 있습니다.
+  mng: {
+    // endpoint: 관리자용 Apps Script(Mng.gs) 웹 앱 주소(…/exec). mng_login.html 안의 endpoint와 같은 주소여야 합니다.
+    endpoint: "https://script.google.com/macros/s/AKfycbyD_DQnvlg5q2nggjqqPtq7H7IAQrqXxtCkY81rpDkseHYSy1K40UL5miWNW_hTuCUn/exec",
+    errNet: "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    // 목록을 불러오지 못했을 때 (관리자용 Apps Script Mng.gs 설정 문제)
+    errNoId: "결과 시트 ID가 비어 있습니다. Mng.gs 맨 위 RESULT_SHEET_ID에 sheet_result 시트 ID를 넣고 새 버전으로 배포해 주세요.",
+    errOpen: "결과 시트(sheet_result)를 열지 못했습니다. RESULT_SHEET_ID가 맞는지, 스크립트를 배포한 계정이 그 시트를 열 수 있는지 확인해 주세요.",
+    errNoTab: "결과 시트에서 'result' 탭을 찾지 못했습니다. 탭 이름을 확인해 주세요.",
+    errServer: "관리자용 Apps Script에서 오류가 났습니다.",
+    errNotJson: "관리자용 Apps Script가 결과 대신 다른 화면을 보냈습니다. 편집기에서 checkSetup을 한 번 실행해 권한을 허용한 뒤 새 버전으로 배포해 주세요.",
+    errRender: "결과를 화면에 그리다 오류가 났습니다.",
+    tabStats: "통계",
+    tabList: "개별 결과",
+    statsTitle: "유형별 인원",
+    statsSummary: "전체 {n}건 · 유효 {v}건 · 판정 불가 {x}건",
+    statsNote: "유형별 비율은 유효 응답을, 판정 불가 비율은 전체 응답을 기준으로 합니다.",
+    statsInvalid: "판정 불가",
+    sgTitle: "상구·하화 지향",
+    sgLeft: "상구교육 지향",
+    sgRight: "하화교육 지향",
+    sgSum: "유효 응답 {n}명의 평균",
+    sgAvgLabel: "평균 비율",
+    sgCountLabel: "인원수",
+    sgEven: "같음",
+    sgLegend: "상구 쪽 {u}명 · 같음 {e}명 · 하화 쪽 {d}명",
+    sgNote: "평균 비율은 이야기 7(상구·하화 딜레마)에서 상구 쪽 비율의 평균입니다. 인원수는 상구 쪽 비율이 50%보다 크면 상구 쪽, 작으면 하화 쪽, 50%이면 같음으로 셉니다.",
+    sgNone: "해당 응답 없음",
+    statsUnit: "{c}명 ({p}%)",
+    // 통계 그래프에 보이는 유형 이름 (위에서부터 이 순서로 나옵니다)
+    typeLabels: {
+      "EM": "외도교육 지향",
+      "EX": "공덕교육 지향",
+      "EE": "내재교육 지향",
+      "EM-EX": "외도·공덕 균형",
+      "EX-EE": "공덕·내재 균형",
+      "EM-EE": "외도·내재 균형",
+      "EM-EX-EE": "세 양태 균형"
+    },
+    count: "(전체 {n}건)",
+    countLimited: "(전체 {n}건 중 최근 {m}건)",
+    refresh: "새로고침",
+    logout: "로그아웃",
+    loading: "결과를 불러오는 중입니다…",
+    empty: "저장된 결과가 없습니다.",
+    expand: "상세 결과 펼치기",
+    del: "삭제",
+    delTitle: "응답 삭제",
+    delAsk: "이 응답을 결과 시트에서 정말 삭제할까요? 삭제하면 되돌릴 수 없습니다.",
+    delOk: "삭제",
+    deleting: "삭제하는 중…",
+    cancel: "취소",
+    delNotFound: "시트에서 이 응답을 찾지 못했습니다. 이미 삭제되었을 수 있습니다. 새로고침해 주세요.",
+    delMultiple: "같은 응답 ID가 여러 줄 있어 삭제하지 않았습니다. 시트에서 직접 확인해 주세요.",
+    logoutTitle: "로그아웃",
+    loStep1: "로그인 정보 해제",
+    loStep2: "불러온 자료 지우기",
+    loStep3: "첫 화면으로 이동",
+    collapse: "상세 결과 접기"
   }
 };
 
