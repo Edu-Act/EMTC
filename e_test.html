@@ -82,7 +82,7 @@
   .rank-opt b { flex-shrink: 0; color: var(--primary-dark); }
   .rank-opt:active { background: #eef4ff; }
   .rank-opt.picked { border-color: var(--primary); background: #eef4ff; font-weight: 600; }
-  .rank-opt { transition: opacity 0.25s ease, transform 0.25s ease; }
+  .rank-opt { transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease, border-color 0.2s ease; }
   .rank-opt.fading { opacity: 0; transform: scale(0.97); }
   @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   .appear { animation: appear 0.35s ease 0.35s both; }
@@ -289,6 +289,9 @@ function render() {
   window.scrollTo(0, 0);
 }
 
+// 질문-3: 고른 항목이 위로 다 올라간 뒤 다음 순위 줄이 나타나기까지 쉬는 시간 (1000 = 1초)
+var NEXT_ROW_DELAY = 90;
+
 function renderRanks() {
   var s = STORIES[state.idx], a = state.answers[state.idx];
   var rk = $('ranks'); rk.innerHTML = '';
@@ -317,10 +320,13 @@ function renderRanks() {
           setTimeout(function () {
             var before = b.getBoundingClientRect().top;
             var oldH = $('secRank').offsetHeight, oldY = window.scrollY;
+            // 아래쪽 순위 줄의 이전 위치를 기억해 두었다가 함께 움직임 (겹침 방지)
+            var oldTops = rowTops(r);
             a.ranks[r] = k; save(); renderRanks();
-            slidePicked($('rank' + r).querySelector('.rank-opt'), before, 600, oldH, oldY);
+            var extras = rowExtras(r, oldTops);
+            slidePicked($('rank' + r).querySelector('.rank-opt'), before, 600, oldH, oldY, extras);
             var nxt = $('rank' + a.ranks.indexOf(null));
-            if (nxt) nxt.classList.add('appear');
+            if (nxt) { nxt.style.animationDelay = (600 + NEXT_ROW_DELAY) + 'ms'; nxt.classList.add('appear'); }
           }, 300);
         });
         list.appendChild(b);
@@ -331,10 +337,31 @@ function renderRanks() {
   });
 }
 
+// r번째 아래 순위 줄들의 화면 위치 기록 / 새 위치와 짝짓기 (함께 움직여 겹침·튐 방지)
+function rowTops(r) {
+  var tops = {};
+  for (var q = r + 1; q < RANK_LABELS.length; q++) {
+    var ro = $('rank' + q); if (ro) tops[q] = ro.getBoundingClientRect().top;
+  }
+  return tops;
+}
+function rowExtras(r, oldTops) {
+  var extras = [], prev = null;
+  for (var q = r + 1; q < RANK_LABELS.length; q++) {
+    var rn = $('rank' + q); if (!rn) continue;
+    var nt = rn.getBoundingClientRect().top;
+    var ft = (q in oldTops) ? oldTops[q] : (prev ? prev.fromTop + (nt - prev.newTop) : nt);
+    prev = { el: rn, fromTop: ft, newTop: nt };
+    extras.push(prev);
+  }
+  return extras;
+}
+
 var scrollAnim = null;
 function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
-function slidePicked(box, fromTop, duration, oldH, oldY) {
+function slidePicked(box, fromTop, duration, oldH, oldY, extras) {
+  extras = extras || [];
   if (scrollAnim) cancelAnimationFrame(scrollAnim);
   var sec = $('secRank'), newH = sec.offsetHeight;
   if (oldH < newH) oldH = newH;
@@ -346,6 +373,12 @@ function slidePicked(box, fromTop, duration, oldH, oldY) {
   var s1 = Math.max(0, Math.min(maxY, $('secRank').getBoundingClientRect().top + s0 - headerH));
   var docTop = box.getBoundingClientRect().top + s0;
   var toTop = docTop - s1;
+  // 아래 줄들: 화면 기준 이전 위치에서 새 위치로 같은 속도로 이동
+  extras.forEach(function (x) {
+    x.docTop = x.el.getBoundingClientRect().top + s0;
+    x.toTop = x.docTop - s1;
+    x.el.style.translate = '0 ' + (x.fromTop - (x.docTop - window.scrollY)) + 'px';
+  });
   var t0 = null;
   function frame(now) {
     if (t0 === null) t0 = now;
@@ -355,8 +388,15 @@ function slidePicked(box, fromTop, duration, oldH, oldY) {
     window.scrollTo(0, sy);
     var screenTop = fromTop + (toTop - fromTop) * e;
     box.style.transform = 'translateY(' + (screenTop - (docTop - window.scrollY)) + 'px)';
+    extras.forEach(function (x) {
+      var st = x.fromTop + (x.toTop - x.fromTop) * e;
+      x.el.style.translate = '0 ' + (st - (x.docTop - window.scrollY)) + 'px';
+    });
     if (t < 1) scrollAnim = requestAnimationFrame(frame);
-    else { box.style.transform = ''; sec.style.minHeight = ''; scrollAnim = null; }
+    else {
+      box.style.transform = ''; sec.style.minHeight = ''; scrollAnim = null;
+      extras.forEach(function (x) { x.el.style.translate = ''; });
+    }
   }
   box.style.transition = 'none';
   box.style.transform = 'translateY(' + (fromTop - (docTop - window.scrollY)) + 'px)';
@@ -364,23 +404,33 @@ function slidePicked(box, fromTop, duration, oldH, oldY) {
 }
 
 function unpick(r, k, btn) {
-  if (scrollAnim || btn.closest('.rank-list').classList.contains('busy')) return;
-  var a = state.answers[state.idx];
-  var before = btn.getBoundingClientRect().top;
-  a.ranks[r] = null; save(); renderRanks();
-  var list = $('rank' + r).querySelector('.rank-list');
-  list.classList.add('busy');
-  var box = list.querySelector('.rank-opt[data-k="' + k + '"]');
-  var others = list.querySelectorAll('.rank-opt:not([data-k="' + k + '"])');
-  box.classList.add('picked');
-  others.forEach(function (o) { o.classList.add('fading'); });
-  slideBack(box, before, 600, function () {
-    others.forEach(function (o) { o.classList.remove('fading'); });
-    setTimeout(function () { box.classList.remove('picked'); list.classList.remove('busy'); }, 250);
-  });
+  var curList = btn.closest('.rank-list');
+  if (scrollAnim || curList.classList.contains('busy')) return;
+  curList.classList.add('busy');
+  // 1) 강조(굵기·배경·테두리)를 먼저 풀고  2) 원래 자리로 이동
+  btn.classList.remove('picked');
+  setTimeout(function () {
+    var a = state.answers[state.idx];
+    var before = btn.getBoundingClientRect().top;
+    var oldTops = rowTops(r);
+    a.ranks[r] = null; save(); renderRanks();
+    var extras = rowExtras(r, oldTops);
+    var list = $('rank' + r).querySelector('.rank-list');
+    list.classList.add('busy');
+    var box = list.querySelector('.rank-opt[data-k="' + k + '"]');
+    var others = list.querySelectorAll('.rank-opt:not([data-k="' + k + '"])');
+    // 새로 그린 항목은 처음부터 보이지 않게 (전환 없이 바로 숨김)
+    others.forEach(function (o) { o.style.transition = 'none'; o.classList.add('fading'); });
+    void list.offsetHeight;
+    others.forEach(function (o) { o.style.transition = ''; });
+    slideBack(box, before, 600, extras, function () {
+      others.forEach(function (o) { o.classList.remove('fading'); });
+      setTimeout(function () { list.classList.remove('busy'); }, 250);
+    });
+  }, 220);
 }
 
-function slideBack(box, fromTop, duration, done) {
+function slideBack(box, fromTop, duration, extras, done) {
   if (scrollAnim) cancelAnimationFrame(scrollAnim);
   var s0 = window.scrollY;
   var maxY = document.documentElement.scrollHeight - window.innerHeight;
@@ -391,14 +441,28 @@ function slideBack(box, fromTop, duration, done) {
   var t0 = null;
   box.style.transition = 'none';
   box.style.transform = 'translateY(' + (fromTop - (docTop - s0)) + 'px)';
+  // 아래 순위 줄들도 이전 위치에서 새 위치로 함께 내려감
+  extras.forEach(function (x) {
+    x.docTop = x.el.getBoundingClientRect().top + s0;
+    x.toTop = x.docTop - s1;
+    x.el.style.translate = '0 ' + (x.fromTop - (x.docTop - s0)) + 'px';
+  });
   function frame(now) {
     if (t0 === null) t0 = now;
     var t = Math.min(1, (now - t0) / duration), e = ease(t);
     window.scrollTo(0, s0 + (s1 - s0) * e);
     var screenTop = fromTop + (toTop - fromTop) * e;
     box.style.transform = 'translateY(' + (screenTop - (docTop - window.scrollY)) + 'px)';
+    extras.forEach(function (x) {
+      var st = x.fromTop + (x.toTop - x.fromTop) * e;
+      x.el.style.translate = '0 ' + (st - (x.docTop - window.scrollY)) + 'px';
+    });
     if (t < 1) scrollAnim = requestAnimationFrame(frame);
-    else { box.style.transform = ''; box.style.transition = ''; scrollAnim = null; done(); }
+    else {
+      box.style.transform = ''; box.style.transition = ''; scrollAnim = null;
+      extras.forEach(function (x) { x.el.style.translate = ''; });
+      done();
+    }
   }
   scrollAnim = requestAnimationFrame(frame);
 }
