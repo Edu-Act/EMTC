@@ -95,6 +95,9 @@ var PAGE_TEXT = {
   mng: {
     // endpoint: 관리자용 Apps Script(Mng.gs) 웹 앱 주소(…/exec). mng_login.html 안의 endpoint와 같은 주소여야 합니다.
     endpoint: "https://script.google.com/macros/s/AKfycbyD_DQnvlg5q2nggjqqPtq7H7IAQrqXxtCkY81rpDkseHYSy1K40UL5miWNW_hTuCUn/exec",
+    // timeZone: 관리 화면에 보이는 일시의 시간대. Apps Script 세 개의 TIME_ZONE 과 같게 맞추세요.
+    //   한국 표준시 "Asia/Seoul"(KST), 미국 중부 "America/Chicago"(겨울 CST, 여름 CDT), 세계 표준시(UTC) "Etc/GMT"
+    timeZone: "Etc/GMT",   // 세계 표준시(UTC)
     errNet: "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.",
     // 목록을 불러오지 못했을 때 (관리자용 Apps Script Mng.gs 설정 문제)
     errNoId: "결과 시트 ID가 비어 있습니다. Mng.gs 맨 위 RESULT_SHEET_ID에 sheet_result 시트 ID를 넣고 새 버전으로 배포해 주세요.",
