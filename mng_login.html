@@ -96,6 +96,7 @@ var T = {
   errLogin: "이메일 또는 비밀번호가 맞지 않습니다.",
   errLocked: "로그인을 여러 번 실패하여 잠시 막혔습니다. 15분 뒤에 다시 시도해 주세요.",
   errNet: "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+  retrying: "연결이 끊겨 다시 시도하는 중… ({n}/{m})",
   errNotReady: "관리자 기능이 아직 연결되지 않았습니다. (이 파일의 endpoint)",
   errServer: "관리자용 Apps Script에서 오류가 났습니다.",
   errNotJson: "관리자용 Apps Script가 다른 화면을 보냈습니다. 편집기에서 checkSetup을 실행해 권한을 허용한 뒤 새 버전으로 배포해 주세요.",
@@ -134,7 +135,17 @@ function step(k, state, detail) {
 function post(body) {
   return fetch(T.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
     .then(function (r) { return r.text(); })
-    .then(function (t) { try { return JSON.parse(t); } catch (e) { var er = new Error('notjson'); throw er; } });
+    .then(function (t) { try { return JSON.parse(t); } catch (e) { var er = new Error('notjson'); er.detail = String(t).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80); throw er; } });
+}
+// 연결 자체가 실패했을 때(구글 서버의 일시적 오류 등)만 잠시 뒤 다시 시도합니다. 시트 설정 오류처럼 답이 온 경우는 다시 시도하지 않습니다.
+var RETRY_WAITS = [1500, 3000];
+function postRetry(body, k, tryNo) {
+  tryNo = tryNo || 0;
+  return post(body).catch(function (err) {
+    if (!(err instanceof TypeError) || tryNo >= RETRY_WAITS.length) throw err;
+    step(k, 'run', T.retrying.replace('{n}', tryNo + 1).replace('{m}', RETRY_WAITS.length));
+    return new Promise(function (ok) { setTimeout(ok, RETRY_WAITS[tryNo]); }).then(function () { return postRetry(body, k, tryNo + 1); });
+  });
 }
 function fail(k, text) {
   step(k, 'fail', text);
@@ -161,15 +172,15 @@ document.getElementById('form').addEventListener('submit', function (e) {
     sessionStorage.setItem('emtc_mng', JSON.stringify({ token: j.token, email: j.email, until: Date.now() + (j.hours || 6) * 3600 * 1000 }));
     step('stepAuth', 'done');
 
-    // 2단계: 관리 화면 자료(통계·개별 결과) 불러오기
+    // 2단계: 관리 화면 자료(통계) 불러오기
     step('stepData', 'run');
-    return post({ action: 'list', token: j.token }).then(function (d) {
+    return postRetry({ action: 'list', token: j.token }, 'stepData').then(function (d) {
       if (!d || !d.ok) {
         var m = { noid: T.errNoId, open: T.errOpen, notab: T.errNoTab }[d && d.error] || T.errServer;
         return fail('stepData', m + (d && d.detail ? ' (' + d.detail + ')' : ''));
       }
       try { sessionStorage.setItem('emtc_mng_data', JSON.stringify({ at: Date.now(), data: d })); } catch (x) {}
-      step('stepData', 'done', T.dataDone.replace('{n}', d.total).replace('{m}', d.rows.length));
+      step('stepData', 'done', T.dataDone.replace('{n}', d.total));
 
       // 3단계: 관리 화면으로 이동
       step('stepGo', 'run');
@@ -177,7 +188,9 @@ document.getElementById('form').addEventListener('submit', function (e) {
     });
   }).catch(function (err) {
     var cur = STEPS.filter(function (k) { return document.getElementById(k).className === 'run'; })[0] || 'stepAuth';
-    fail(cur, err && err.message === 'notjson' ? T.errNotJson : T.errNet);
+    var m = err && err.message;
+    if (m === 'notjson') fail(cur, T.errNotJson + (err.detail ? ' (' + err.detail + ')' : ''));
+    else fail(cur, T.errNet + ' (' + (err && err.name ? err.name + ': ' : '') + (m || err) + ')');
   });
 });
 </script>

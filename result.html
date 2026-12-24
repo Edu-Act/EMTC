@@ -759,8 +759,7 @@ function savePayload(data, res) {
     responseId: data.responseId, submittedAt: data.submittedAt, consentAt: consent && consent.at || '',
     valid: res.valid, type: res.valid ? res.type : '',
     index: { EM: r1(res.index.EM), EX: r1(res.index.EX), EE: r1(res.index.EE) },
-    raw: res.raw, sanggu: sangguPct(data), checks: res.checks,
-    stories: data.stories.map(function (s) { return { story: s.story, title: s.title, choice: s.choice, ratings: s.ratings, ranks: s.ranks, order: s.order }; })
+    raw: { EM: res.raw.EM, EX: res.raw.EX, EE: res.raw.EE }, sanggu: sangguPct(data)   // 시트에 저장하는 값만 보냄
   };
 }
 

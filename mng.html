@@ -26,15 +26,12 @@
   }
   .topbar { position: sticky; top: 0; z-index: 5; background: rgba(247, 249, 252, 0.96); border-bottom: 1px solid var(--border); }
   .topbar-in { max-width: 560px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 8px; }
-  .tabs { flex: 1; display: flex; gap: 4px; }
-  .tab { min-height: 36px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .tab.on { background: #eef4ff; color: var(--primary-dark); }
   [hidden] { display: none !important; }
-  .count:empty { display: none; }
-  .count { text-align: right; font-size: 0.85rem; color: var(--muted); margin: -4px 2px 10px; }
   .stats h2 { font-size: 1.05rem; margin-bottom: 2px; }
   .stats .sum { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
-  #statsSum { padding-bottom: 10px; margin-bottom: 6px; border-bottom: 1px dashed #d5dbe5; }
+  .title { flex: 1; font-size: 1.1rem; color: var(--primary-dark); padding-left: 4px; }
+  .h2row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-bottom: 10px; margin-bottom: 6px; border-bottom: 1px dashed #d5dbe5; }
+  #statsSum { margin: 0; font-size: 0.82rem; }
   .stats .note { font-size: 0.8rem; color: var(--muted); margin-top: 14px; }
   .srow { padding: 8px 0; }
   .srow + .srow { border-top: 1px solid var(--border); }
@@ -49,28 +46,14 @@
   .tb-btn { min-height: 36px; padding: 0 12px; border: 1.5px solid var(--border); border-radius: 10px; background: #fff; color: var(--text); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
   .tb-btn:active { background: #eef4ff; }
   .wrap { max-width: 560px; margin: 0 auto; padding: 16px 16px 32px; }
+  .loader { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgba(246,248,252,.85); color: var(--muted); font-size: 0.92rem; }
+  .loader .spin { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #cfe0fb; border-top-color: var(--primary); animation: spin .8s linear infinite; }
   .state { text-align: center; color: var(--muted); padding: 40px 0; word-break: keep-all; overflow-wrap: anywhere; }
   .card { background: var(--card); box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 14px rgba(16,24,40,.05); border-radius: 16px; padding: 16px 16px 14px; margin-bottom: 14px; }
-  .when { text-align: center; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-  .verdict { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; vertical-align: 1px; line-height: 1.6; white-space: nowrap; padding: 1px 8px 1px 10px; border: 0; border-radius: 999px; font: inherit; font-size: 0.8rem; font-weight: 700; background: #e7f6ec; color: #1f7a3d; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: filter .15s; }
-  .verdict:active { filter: brightness(0.95); }
-  .verdict.bad { background: #fdecec; color: #c0392b; }
-  .verdict .chev { display: inline-block; width: 7px; height: 7px; margin: -3px 0 0 3px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .35s ease, margin .35s ease; }
-  .verdict[aria-expanded="true"] .chev { transform: rotate(225deg); margin-top: 3px; }
-  .del { margin-left: 6px; vertical-align: 1px; padding: 1px 9px; border: 1.5px solid #f3c4c4; border-radius: 999px; background: #fff; color: #c0392b; font: inherit; font-size: 0.78rem; font-weight: 700; line-height: 1.5; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .del:active { background: #fdecec; }
   .modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(17, 24, 39, 0.45); animation: fade .2s ease; }
   .modal-box { width: 100%; max-width: 360px; background: #fff; border-radius: 16px; padding: 22px 20px 18px; box-shadow: 0 12px 40px rgba(0,0,0,.18); animation: pop .25s cubic-bezier(.22,.61,.36,1); }
   .modal-box h3 { font-size: 1.08rem; margin-bottom: 8px; }
   #modalBody { font-size: 0.92rem; color: #374151; }
-  #modalBody .when-m { display: block; margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: #f3f5f9; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
-  .modal-msg { min-height: 1.4em; margin-top: 10px; font-size: 0.88rem; color: #e5484d; }
-  .modal-msg:empty { display: none; }
-  .modal-actions { display: flex; gap: 8px; margin-top: 16px; }
-  .modal-actions[hidden] { display: none; }
-  .m-btn { flex: 1; min-height: 46px; border: 1.5px solid var(--border); border-radius: 12px; background: #fff; color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
-  .m-btn.danger { border-color: #e5484d; background: #e5484d; color: #fff; }
-  .m-btn:disabled { opacity: .55; cursor: default; }
   .msteps { list-style: none; margin-top: 4px; }
   .msteps li { display: flex; align-items: center; gap: 10px; padding: 5px 0; color: var(--muted); }
   .msteps .ic { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #d5dbe5; position: relative; }
@@ -82,24 +65,12 @@
   @keyframes spin { to { transform: rotate(360deg); } }
   @keyframes fade { from { opacity: 0; } }
   @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.98); } }
-  .dwrap { height: 0; overflow: hidden; transition: height .45s cubic-bezier(.22,.61,.36,1); }
-  .radar { display: block; width: 100%; max-width: 280px; margin: 4px auto 0; overflow: visible; }
-  .radar .ring { fill: #f8fbff; stroke: var(--primary-dark); stroke-width: 2; }
-  .radar .grid { fill: none; stroke: #dbe5f3; stroke-width: 1; stroke-dasharray: 3 4; }
-  .radar .axis { stroke: #c9d3e1; stroke-width: 1; }
-  .radar .area { fill: rgba(59, 130, 246, 0.22); stroke: var(--primary); stroke-width: 2.5; stroke-linejoin: round; }
-  .radar .dot { fill: #fff; stroke: var(--primary-dark); stroke-width: 2.5; }
-  .radar text { font-family: inherit; fill: var(--text); }
-  .radar .axis-lab { font-size: 19px; font-weight: 800; fill: #374151; }
-  .radar .val { font-size: 17px; font-weight: 800; fill: var(--primary-dark); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
-  .detail { padding-top: 10px; }
   .stats .sub { font-size: 0.8rem; font-weight: 600; color: var(--muted); margin: 10px 0 4px; }
   .stats .split-ends { margin-top: 4px; }
   .split.flex { display: flex; }
   .split.flex .seg { position: static; flex: none; }
   .split .EVEN { background: #e5e7eb; color: #4b5563; }
   .stats .legend { font-size: 0.85rem; text-align: center; margin-top: 8px; font-variant-numeric: tabular-nums; }
-  .detail-row { padding: 10px 0; border-top: 1px solid var(--border); }
   .split-ends { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
   .split { position: relative; height: 32px; border-radius: 6px; overflow: hidden; background: var(--border); }
   .split .seg { width: 0; position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 600; color: #1f2937; white-space: nowrap; overflow: hidden; transition: width .6s cubic-bezier(.22,.61,.36,1); }
@@ -111,23 +82,21 @@
   .split .SG { background: #9dc3e6; }
   .split .HH { background: #d9c8ee; }
   .split .none { display: flex; align-items: center; justify-content: center; height: 100%; font-size: 0.82rem; color: var(--muted); }
+  .split.flex .none { flex: 1; }
 </style>
 </head>
 <body>
 <div class="topbar"><div class="topbar-in">
-  <nav class="tabs" role="tablist">
-    <button type="button" class="tab on" id="tabStats" role="tab" aria-selected="true" data-text="mng.tabStats"></button>
-    <button type="button" class="tab" id="tabList" role="tab" aria-selected="false" data-text="mng.tabList"></button>
-  </nav>
+  <h1 class="title" data-text="mng.tabStats"></h1>
   <button type="button" class="tb-btn" id="refreshBtn" data-text="mng.refresh"></button>
   <button type="button" class="tb-btn" id="logoutBtn" data-text="mng.logout"></button>
 </div></div>
 <div class="wrap">
-  <p class="state" id="state"></p>
-  <section id="paneStats">
+  <p class="state" id="state" hidden></p>
+  <div class="loader" id="loader" hidden><span class="spin"></span><p data-text="mng.loading"></p></div>
+  <section id="paneStats" hidden>
     <div class="card stats">
-      <h2 data-text="mng.statsTitle"></h2>
-      <p class="sum" id="statsSum"></p>
+      <div class="h2row"><h2 data-text="mng.statsTitle"></h2><p class="sum" id="statsSum"></p></div>
       <div id="statsBars"></div>
       <p class="note" data-text="mng.statsNote"></p>
     </div>
@@ -143,22 +112,13 @@
       <p class="note" data-text="mng.sgNote"></p>
     </div>
   </section>
-  <section id="paneList" hidden>
-    <p class="count" id="count"></p>
-    <div id="list"></div>
-  </section>
 </div>
 
-<!-- 확인·진행 모달 (삭제 확인, 로그아웃 진행) -->
+<!-- 로그아웃 진행 모달 -->
 <div class="modal" id="modal" hidden>
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <h3 id="modalTitle"></h3>
     <div id="modalBody"></div>
-    <p class="modal-msg" id="modalMsg"></p>
-    <div class="modal-actions" id="modalActions">
-      <button type="button" class="m-btn" id="modalCancel"></button>
-      <button type="button" class="m-btn danger" id="modalOk"></button>
-    </div>
   </div>
 </div>
 
@@ -166,30 +126,18 @@
 <script>
 var T = PAGE_TEXT.mng, R = RESULT_TEXT;
 
-// ---- 채점표: result.html의 KEY·DETAIL·RANK_POINTS와 같게 유지하세요 ----
-var KEY = {
-  '서연 씨의 목공':       { EM: [3, 6, 8], EE: [1, 5, 7], M: [2, 4, 9] },
-  '트레이너 정 씨':       { EM: [2, 5, 9], EE: [1, 3, 7], M: [4, 6, 8] },
-  '은정 씨의 자격증':     { EM: [2, 7, 9], EX: [1, 3, 5], M: [4, 6, 8] },
-  '요리사 지훈 씨의 선택': { EM: [1, 3, 5], EX: [2, 6, 8], M: [4, 7, 9] },
-  '민준 씨의 클라이밍':   { EX: [1, 5, 8], EE: [2, 4, 6], M: [3, 7, 9] },
-  '도예가의 제자':        { EX: [1, 6, 9], EE: [2, 4, 8], M: [3, 5, 7] },
-  '현우 씨의 토요일':     { SG: [2, 4, 8], HH: [1, 5, 9], M: [3, 6, 7] }
-};
-var RANK_POINTS = [4, 3, 2, 1];
-var DETAIL = [
-  { modes: ['EM', 'EX'], titles: ['은정 씨의 자격증', '요리사 지훈 씨의 선택'] },
-  { modes: ['EM', 'EE'], titles: ['서연 씨의 목공'] },
-  { modes: ['EM', 'EE'], titles: ['트레이너 정 씨'] },
-  { modes: ['EX', 'EE'], titles: ['민준 씨의 클라이밍'] },
-  { modes: ['EX', 'EE'], titles: ['도예가의 제자'] },
-  { modes: ['SG', 'HH'], titles: ['현우 씨의 토요일'] }
-];
-
 var session = null;
 try { session = JSON.parse(sessionStorage.getItem('emtc_mng') || 'null'); } catch (e) {}
 if (!session || !session.token || !(session.until > Date.now())) { sessionStorage.removeItem('emtc_mng'); location.replace('mng_login.html'); }
 
+// 연결 자체가 실패했을 때(구글 서버의 일시적 오류 등)만 잠시 뒤 다시 시도합니다.
+var RETRY_WAITS = [1500, 3000];
+function callRetry(body, tryNo) {
+  return call(body).catch(function (err) {
+    if (!(err instanceof TypeError) || tryNo >= RETRY_WAITS.length) throw err;
+    return new Promise(function (ok) { setTimeout(ok, RETRY_WAITS[tryNo]); }).then(function () { return callRetry(body, tryNo + 1); });
+  });
+}
 function call(body) {
   body.token = session.token;
   return fetch(T.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
@@ -205,33 +153,14 @@ function call(body) {
 }
 function toLogin() { sessionStorage.removeItem('emtc_mng'); location.replace('mng_login.html'); }
 
-// ---- 탭: 처음에는 통계 ----
-var loaded = false, current = 'Stats';
-function showTab(name) {
-  current = name;
-  ['Stats', 'List'].forEach(function (n) {
-    var on = n === name, t = document.getElementById('tab' + n);
-    t.classList.toggle('on', on); t.setAttribute('aria-selected', on);
-    document.getElementById('pane' + n).hidden = !on || !loaded;
-  });
-  if (name === 'Stats' && loaded) animateStats();
+var loaded = false;
+function showStats() {
+  document.getElementById('paneStats').hidden = !loaded;
+  if (loaded) animateStats();
 }
-document.getElementById('tabStats').addEventListener('click', function () { showTab('Stats'); });
-document.getElementById('tabList').addEventListener('click', function () { showTab('List'); });
 
 // ---- 통계: 유형별 인원과 비율(유효 응답 기준), 판정 불가는 따로 ----
 var TYPE_ORDER = ['EM', 'EX', 'EE', 'EM-EX', 'EX-EE', 'EM-EE', 'EM-EX-EE'];
-function statsFrom(rows) {   // 서버가 통계를 보내지 않을 때(예전 Mng.gs) 받은 행으로 계산
-  var s = { total: rows.length, valid: 0, invalid: 0, byType: {}, sangguN: 0, sangguAvg: null, sgUp: 0, sgDown: 0, sgEven: 0 }, sum = 0;
-  rows.forEach(function (r) {
-    if (r.verdict === '유효') {
-      s.valid++; s.byType[r.type] = (s.byType[r.type] || 0) + 1;
-      if (r.sanggu != null) { sum += r.sanggu; s.sangguN++; if (r.sanggu > 50) s.sgUp++; else if (r.sanggu < 50) s.sgDown++; else s.sgEven++; }
-    } else s.invalid++;
-  });
-  if (s.sangguN) s.sangguAvg = sum / s.sangguN;
-  return s;
-}
 function pct(c, n) { return n ? Math.round(c / n * 1000) / 10 : 0; }
 function drawStats(s) {
   document.getElementById('statsSum').textContent = T.statsSummary.replace('{n}', s.total).replace('{v}', s.valid).replace('{x}', s.invalid);
@@ -271,7 +200,7 @@ function drawStats(s) {
     seg.dataset.w = w; seg.textContent = w >= 22 ? x[2] + ' ' + x[1] + '명' : w >= 10 ? x[1] + '명' : '';
     cb.appendChild(seg);
   });
-  showTab(current);
+  showStats();
 }
 function animateStats() {
   var fills = document.querySelectorAll('#statsBars .fill, #sgBar .seg, #sgCount .seg');
@@ -292,176 +221,37 @@ function prefetched() {
   return null;
 }
 function load(usePre) {
-  var st = document.getElementById('state'), list = document.getElementById('list');
-  loaded = false; showTab(current);
-  st.hidden = false; st.textContent = T.loading; list.innerHTML = '';
+  var st = document.getElementById('state');
+  loaded = false; showStats();
+  st.hidden = true; st.textContent = '';
+  var ld = document.getElementById('loader'); ld.hidden = false;
   var pre = usePre && prefetched();
-  (pre ? Promise.resolve(pre) : call({ action: 'list' })).then(function (j) {
+  (pre ? Promise.resolve(pre) : callRetry({ action: 'list' }, 0)).then(function (j) {
+    ld.hidden = true; st.hidden = false;
     if (!j || !j.ok) {
       if (j && j.error === 'auth') return toLogin();
       var m = { noid: T.errNoId, open: T.errOpen, notab: T.errNoTab }[j && j.error] || T.errServer;
       st.textContent = m + (j && j.detail ? ' (' + j.detail + ')' : ''); return;
     }
-    // 건수는 표시하지 않고, 최근 일부만 받은 경우(1,000건 초과)에만 안내
-    document.getElementById('count').textContent = j.total > j.rows.length
-      ? T.countLimited.replace('{n}', j.total).replace('{m}', j.rows.length) : '';
+    if (!j.stats) { st.textContent = T.errOldScript; return; }
     st.hidden = true; loaded = true;
-    drawStats(j.stats || statsFrom(j.rows));
-    if (!j.rows.length) { var em = el('p', 'state', T.empty); list.appendChild(em); return; }
-    j.rows.forEach(function (row) { list.appendChild(card(row)); });
+    drawStats(j.stats);
   }).catch(function (err) {
     var m = err && err.message;
     if (m === 'notjson') st.textContent = T.errNotJson + ' (' + err.detail + ')';
     else if (err instanceof TypeError && /fetch|network|load/i.test(m)) st.textContent = T.errNet + ' (' + m + ')';
     else st.textContent = T.errRender + ' (' + m + ')';
-    st.hidden = false;
+    ld.hidden = true; st.hidden = false;
   });
 }
 
 function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-function pad(n) { return (n < 10 ? '0' : '') + n; }
-// 일시는 contents.js 의 mng.timeZone 시간대로 보여 주고, 오른쪽에 시간대 약어를 괄호로 붙입니다. 예: 2026. 12. 23. 05:00:00 (UTC)
-var TZ_ABBR = { 'Asia/Seoul': 'KST', 'Etc/GMT': 'UTC', 'Etc/UTC': 'UTC', 'UTC': 'UTC' };
-function fmtTime(s) {
-  var d = new Date(s); if (isNaN(d)) return s;
-  var tz = T.timeZone || undefined, p = {};
-  try {
-    new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit',
-      hour: '2-digit', minute: '2-digit', second: '2-digit', timeZoneName: 'short' })
-      .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
-  } catch (e) { return d.toLocaleString(); }
-  var abbr = (tz && TZ_ABBR[tz]) || p.timeZoneName || '';
-  return p.year + '. ' + p.month + '. ' + p.day + '. ' + p.hour + ':' + p.minute + ':' + p.second + (abbr ? ' (' + abbr + ')' : '');
-}
-
-function card(row) {
-  var c = el('article', 'card');
-  var valid = row.verdict === '유효';
-  // 저장 시각 + 판정 칩 (가운데 정렬)
-  var head = el('div', 'when');
-  head.appendChild(el('span', '', fmtTime(row.savedAt)));
-  // 판정 칩을 누르면 상세 결과가 아래로 펼쳐짐 (다시 누르면 접힘)
-  var chip = el('button', 'verdict' + (valid ? '' : ' bad'), row.verdict || '-');
-  chip.type = 'button'; chip.setAttribute('aria-expanded', 'false'); chip.title = T.expand;
-  chip.appendChild(el('span', 'chev'));
-  head.appendChild(chip);
-  var del = el('button', 'del', T.del); del.type = 'button';
-  del.addEventListener('click', function () { askDelete(row); });
-  head.appendChild(del);
-  c.appendChild(head);
-  c.appendChild(radar(row.index));
-  var wrap = el('div', 'dwrap'), det = el('div', 'detail');
-  wrap.appendChild(det); c.appendChild(wrap);
-  chip.addEventListener('click', function () { toggleDetail(chip, wrap, det, row.stories); });
-  return c;
-}
-
-function toggleDetail(chip, wrap, det, stories) {
-  var open = chip.getAttribute('aria-expanded') !== 'true';
-  chip.setAttribute('aria-expanded', open); chip.title = open ? T.collapse : T.expand;
-  wrap.ontransitionend = null;
-  if (open) {
-    if (!det.firstChild) drawDetail(det, stories);
-    det.querySelectorAll('.seg').forEach(function (s) { s.style.width = '0'; });
-    wrap.style.height = wrap.offsetHeight + 'px';
-    void wrap.offsetHeight;
-    wrap.style.height = det.offsetHeight + 'px';
-    requestAnimationFrame(function () { requestAnimationFrame(function () {
-      det.querySelectorAll('.seg').forEach(function (s) { s.style.width = s.dataset.w + '%'; });
-    }); });
-    wrap.ontransitionend = function (e) { if (e.target === wrap) { wrap.style.height = 'auto'; wrap.ontransitionend = null; } };
-  } else {
-    wrap.style.height = wrap.offsetHeight + 'px';
-    void wrap.offsetHeight;
-    wrap.style.height = '0';
-  }
-}
-
-// result.html과 같은 모양의 원 그래프 (움직임 없이 바로 그림)
-var SVG = 'http://www.w3.org/2000/svg', RADAR_MAX = 75;
-function svgEl(tag, attrs, parent) { var e = document.createElementNS(SVG, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
-function radar(idx) {
-  var svg = svgEl('svg', { viewBox: '0 0 340 340', 'class': 'radar', role: 'img', 'aria-label': 'EM·EX·EE 지수' });
-  var cx = 170, cy = 175, R = 125;
-  [0.25, 0.5, 0.75].forEach(function (f) { svgEl('circle', { cx: cx, cy: cy, r: R * f, 'class': 'grid' }, svg); });
-  svgEl('circle', { cx: cx, cy: cy, r: R, 'class': 'ring' }, svg);
-  var pts = [['EE', -90], ['EX', 30], ['EM', 150]].map(function (a) {
-    var t = a[1] * Math.PI / 180, cos = Math.cos(t), sin = Math.sin(t), v = idx && idx[a[0]] != null ? idx[a[0]] : 0;
-    svgEl('line', { x1: cx, y1: cy, x2: cx + R * cos, y2: cy + R * sin, 'class': 'axis' }, svg);
-    svgEl('text', { x: cx + (R + 12) * cos, y: cy + (R + 12) * sin + (sin < 0 ? -4 : 18),
-      'text-anchor': cos > 0.1 ? 'start' : cos < -0.1 ? 'end' : 'middle', 'class': 'axis-lab' }, svg).textContent = a[0];
-    return { v: v, cos: cos, sin: sin, r: R * Math.min(1, v / RADAR_MAX) };
-  });
-  svgEl('polygon', { 'class': 'area', points: pts.map(function (p) { return (cx + p.r * p.cos) + ',' + (cy + p.r * p.sin); }).join(' ') }, svg);
-  pts.forEach(function (p) {
-    svgEl('circle', { cx: cx + p.r * p.cos, cy: cy + p.r * p.sin, r: 5, 'class': 'dot' }, svg);
-    var tr = p.r > R - 28 ? p.r - 22 : p.r + 22;
-    svgEl('text', { x: cx + tr * p.cos, y: cy + tr * p.sin + 6, 'text-anchor': 'middle', 'class': 'val' }, svg).textContent = Math.round(p.v);
-  });
-  return svg;
-}
-
-function modeOf(key, n) { for (var m in key) if (key[m].indexOf(n) !== -1) return m; return null; }
-function drawDetail(box, stories) {
-  DETAIL.forEach(function (d, i) {
-    var pts = {}; d.modes.forEach(function (m) { pts[m] = 0; });
-    (stories || []).forEach(function (s) {
-      if (d.titles.indexOf(s.title) === -1 || !KEY[s.title]) return;
-      (s.ranks || []).forEach(function (n, r) { var m = modeOf(KEY[s.title], n); if (m in pts) pts[m] += RANK_POINTS[r]; });
-    });
-    var total = pts[d.modes[0]] + pts[d.modes[1]];
-    var row = el('div', 'detail-row'), ends = el('div', 'split-ends');
-    ends.appendChild(el('span', '', R.rows[i].left)); ends.appendChild(el('span', '', R.rows[i].right));
-    row.appendChild(ends);
-    var bar = el('div', 'split');
-    if (!total) bar.appendChild(el('div', 'none', R.noAnswerBar));
-    else {
-      var a = Math.round(pts[d.modes[0]] / total * 100), pc = [a, 100 - a];
-      d.modes.forEach(function (m, k) {
-        if (!pc[k]) return;
-        var seg = el('div', 'seg ' + (k ? 'r ' : 'l ') + m), nm = R.barNames[m] || m;
-        seg.dataset.w = pc[k];
-        seg.textContent = pc[k] >= 22 ? nm + '(' + pc[k] + '%)' : pc[k] >= 12 ? pc[k] + '%' : '';
-        bar.appendChild(seg);
-      });
-    }
-    row.appendChild(bar); box.appendChild(row);
-  });
-}
-
 document.getElementById('refreshBtn').addEventListener('click', function () { load(false); });
 // ---- 모달 ----
-function openModal(title, body, okText, cancelText) {
+function openModal(title, body) {
   document.getElementById('modalTitle').textContent = title;
   var b = document.getElementById('modalBody'); b.innerHTML = ''; if (body) b.appendChild(body);
-  document.getElementById('modalMsg').textContent = '';
-  var acts = document.getElementById('modalActions'), ok = document.getElementById('modalOk'), cc = document.getElementById('modalCancel');
-  acts.hidden = !okText; ok.textContent = okText || ''; cc.textContent = cancelText || '';
-  ok.disabled = cc.disabled = false;
   document.getElementById('modal').hidden = false;
-  if (okText) cc.focus();
-}
-function closeModal() { document.getElementById('modal').hidden = true; document.getElementById('modalOk').onclick = null; }
-document.getElementById('modalCancel').addEventListener('click', function () { if (!this.disabled) closeModal(); });
-
-// ---- 응답 삭제: 확인 모달 → 시트에서 그 응답 한 줄 삭제 → 자료 다시 불러오기 ----
-function askDelete(row) {
-  var body = el('div'); body.appendChild(el('p', '', T.delAsk));
-  body.appendChild(el('span', 'when-m', fmtTime(row.savedAt) + ' · ' + (row.verdict || '-')));
-  openModal(T.delTitle, body, T.delOk, T.cancel);
-  var ok = document.getElementById('modalOk'), cc = document.getElementById('modalCancel'), msg = document.getElementById('modalMsg');
-  ok.onclick = function () {
-    ok.disabled = cc.disabled = true; ok.textContent = T.deleting; msg.textContent = '';
-    call({ action: 'delete', id: row.id }).then(function (j) {
-      if (j && j.ok) { closeModal(); load(false); return; }
-      if (j && j.error === 'auth') return toLogin();
-      msg.textContent = ({ notfound: T.delNotFound, multiple: T.delMultiple }[j && j.error] || T.errServer) + (j && j.detail ? ' (' + j.detail + ')' : '');
-      ok.disabled = cc.disabled = false; ok.textContent = T.delOk;
-    }).catch(function (err) {
-      msg.textContent = (err && err.message === 'notjson') ? T.errNotJson : T.errNet;
-      ok.disabled = cc.disabled = false; ok.textContent = T.delOk;
-    });
-  };
 }
 
 // ---- 로그아웃: 진행 과정을 모달로 보여 주고, 브라우저에 받아 둔 자료와 로그인 정보를 지운 뒤 첫 화면으로 ----
@@ -478,7 +268,7 @@ function logout() {
     .then(function () {
       try { sessionStorage.removeItem('emtc_mng'); sessionStorage.removeItem('emtc_mng_data'); } catch (e) {}
       session = null;
-      document.getElementById('list').innerHTML = ''; document.getElementById('statsBars').innerHTML = '';
+      document.getElementById('statsBars').innerHTML = '';
       document.getElementById('sgBar').innerHTML = ''; document.getElementById('sgCount').innerHTML = '';
       st('loStep2', 'done'); st('loStep3', 'run'); return wait(500);
     })
